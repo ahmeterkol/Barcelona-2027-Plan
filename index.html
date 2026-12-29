@@ -144,94 +144,6 @@
       letter-spacing: 0.4px;
     }
 
-    /* Animasyonlu Uçak Güzergahı */
-    .flight-tracker {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-      padding: 0 4px;
-    }
-
-    .tracker-code {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      opacity: 0.92;
-      white-space: nowrap;
-    }
-
-    .tracker-rail {
-      position: relative;
-      flex: 1;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .tracker-dashed {
-      width: 100%;
-      border-top: 2px dashed rgba(255, 255, 255, 0.45);
-    }
-
-    .tracker-trail {
-      position: absolute;
-      left: 0;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.95));
-      border-radius: 2px;
-      animation: trailMove 5s ease-in-out infinite;
-    }
-
-    .tracker-plane {
-      position: absolute;
-      left: 0;
-      font-size: 1.15rem;
-      line-height: 1;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
-      animation: flyAcross 5s ease-in-out infinite;
-    }
-
-    @keyframes flyAcross {
-      0% {
-        left: 0%;
-        transform: translateY(0px) rotate(0deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      50% {
-        transform: translateY(-3px) rotate(-2deg);
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
-        left: calc(100% - 20px);
-        transform: translateY(0px) rotate(0deg);
-        opacity: 0;
-      }
-    }
-
-    @keyframes trailMove {
-      0% {
-        width: 0%;
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
-        width: calc(100% - 14px);
-        opacity: 0;
-      }
-    }
-
     .tabs {
       display: flex;
       gap: 8px;
@@ -556,16 +468,6 @@
         <div class="cd-box"><strong id="cd-hours">--</strong><span>Saat</span></div>
         <div class="cd-box"><strong id="cd-mins">--</strong><span>Dakika</span></div>
         <div class="cd-box"><strong id="cd-secs">--</strong><span>Saniye</span></div>
-      </div>
-
-      <div class="flight-tracker" aria-hidden="true">
-        <span class="tracker-code">ADB</span>
-        <div class="tracker-rail">
-          <div class="tracker-dashed"></div>
-          <div class="tracker-trail"></div>
-          <span class="tracker-plane">✈️</span>
-        </div>
-        <span class="tracker-code">BCN</span>
       </div>
     </header>
 
