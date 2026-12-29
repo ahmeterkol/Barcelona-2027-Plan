@@ -1,391 +1,287 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Barselona Gezi & Espanyol Bilet Takibi</title>
-<!-- Leaflet.js CSS -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<style>
-:root {
---bg: #f4f7fb;
---card: #ffffff;
---text: #1e293b;
---muted: #64748b;
---primary: #0070c0;
---primary-dark: #005493;
---accent: #e0f2fe;
---border: #e2e8f0;
---badge-bg: #fef3c7;
---badge-text: #92400e;
---flight-bg: #f8fafc;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barselona Gezi & Espanyol Bilet Takibi</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0070c0;
+      --primary-dark: #005493;
+      --accent: #e0f2fe;
+      --border: #e2e8f0;
+      --badge-bg: #fef3c7;
+      --badge-text: #92400e;
+      --flight-bg: #f8fafc;
+    }
 
-* {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-body {
-background: var(--bg);
-color: var(--text);
-line-height: 1.5;
-padding: 20px 14px 40px;
-}
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 40px;
+    }
 
-.container {
-max-width: 580px;
-margin: 0 auto;
-}
+    .container {
+      max-width: 580px;
+      margin: 0 auto;
+    }
 
-.hero {
-background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-color: #fff;
-border-radius: 18px;
-padding: 24px 20px;
-margin-bottom: 18px;
-box-shadow: 0 10px 25px rgba(0, 112, 192, 0.2);
-}
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(0, 112, 192, 0.2);
+    }
 
-.hero h1 {
-font-size: 1.45rem;
-margin-bottom: 6px;
-}
+    .hero h1 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
 
-.hero p {
-font-size: 0.95rem;
-opacity: 0.92;
-}
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
 
-.card {
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 16px;
-padding: 18px;
-margin-bottom: 16px;
-box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-}
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
 
-.card-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-gap: 10px;
-margin-bottom: 12px;
-}
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
 
-.card h2 {
-font-size: 1.1rem;
-color: var(--text);
-}
+    .card h2 {
+      font-size: 1.1rem;
+      color: var(--text);
+    }
 
-.badge {
-background: var(--badge-bg);
-color: var(--badge-text);
-font-size: 0.78rem;
-font-weight: 600;
-padding: 4px 10px;
-border-radius: 999px;
-white-space: nowrap;
-}
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
 
-.badge-blue {
-background: var(--accent);
-color: #0c4a6e;
-}
+    .badge-blue {
+      background: var(--accent);
+      color: #0c4a6e;
+    }
 
-.flight-route {
-background: var(--flight-bg);
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 12px 14px;
-margin-bottom: 12px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-font-weight: 700;
-font-size: 1.05rem;
-}
+    .flight-route {
+      background: var(--flight-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
 
-.flight-route span.duration {
-font-size: 0.8rem;
-font-weight: 500;
-color: var(--muted);
-}
+    .flight-route span.duration {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
 
-.info-row {
-display: flex;
-justify-content: space-between;
-gap: 12px;
-padding: 8px 0;
-border-bottom: 1px solid var(--border);
-font-size: 0.92rem;
-}
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
 
-.info-row:last-of-type {
-border-bottom: none;
-}
+    .info-row:last-of-type {
+      border-bottom: none;
+    }
 
-.label {
-color: var(--muted);
-}
+    .label {
+      color: var(--muted);
+    }
 
-.value {
-font-weight: 600;
-text-align: right;
-}
+    .value {
+      font-weight: 600;
+      text-align: right;
+    }
 
-.note {
-background: var(--accent);
-color: #0c4a6e;
-font-size: 0.86rem;
-padding: 11px 13px;
-border-radius: 12px;
-margin-top: 12px;
-}
+    .note {
+      background: var(--accent);
+      color: #0c4a6e;
+      font-size: 0.86rem;
+      padding: 11px 13px;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
 
-.btn {
-display: inline-block;
-width: 100%;
-text-align: center;
-background: var(--primary);
-color: #fff;
-text-decoration: none;
-font-weight: 600;
-font-size: 0.94rem;
-padding: 12px 16px;
-border-radius: 12px;
-margin-top: 14px;
-transition: background 0.2s ease;
-}
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-top: 14px;
+      transition: background 0.2s ease;
+    }
 
-.btn:hover {
-background: var(--primary-dark);
-}
+    .btn:hover {
+      background: var(--primary-dark);
+    }
 
-#map {
-width: 100%;
-height: 360px;
-border-radius: 12px;
-border: 1px solid var(--border);
-margin-top: 8px;
-z-index: 1;
-}
-
-.map-legend {
-display: flex;
-flex-wrap: wrap;
-gap: 8px;
-margin-top: 12px;
-}
-
-.map-chip {
-background: var(--flight-bg);
-border: 1px solid var(--border);
-border-radius: 999px;
-padding: 5px 11px;
-font-size: 0.8rem;
-font-weight: 600;
-color: var(--text);
-cursor: pointer;
-}
-
-.map-chip:hover {
-background: var(--accent);
-color: #0c4a6e;
-border-color: #bae6fd;
-}
-
-footer {
-text-align: center;
-color: var(--muted);
-font-size: 0.8rem;
-margin-top: 18px;
-}
-</style>
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 18px;
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-<header class="hero">
-<h1>Barselona 2027 Planı</h1>
-<p>23 Ocak – 3 Şubat 2027 uçuş bilgileri, harita ve Espanyol maç/bilet takibi</p>
-</header>
+  <div class="container">
+    <header class="hero">
+      <h1>Barselona 2027 Planı</h1>
+      <p>23 Ocak – 3 Şubat 2027 uçuş bilgileri ve Espanyol maç/bilet takibi</p>
+    </header>
 
-<section class="card">
-<div class="card-header">
-<h2>Gidiş Uçuşu (Pegasus)</h2>
-<span class="badge badge-blue">PC1527</span>
-</div>
-<div class="flight-route">
-<span>ADB 11:55</span>
-<span class="duration">BCN yerel saat</span>
-<span>BCN 13:30</span>
-</div>
-<div class="info-row">
-<span class="label">Tarih</span>
-<span class="value">23 Ocak 2027, Cumartesi</span>
-</div>
-<div class="info-row">
-<span class="label">Güzergâh</span>
-<span class="value">İzmir (ADB) → Barselona (BCN)</span>
-</div>
-<div class="info-row">
-<span class="label">Varış (TSİ)</span>
-<span class="value">15:30</span>
-</div>
-<div class="info-row">
-<span class="label">PNR Numaraları</span>
-<span class="value">24KQHR / 24KSQE</span>
-</div>
-<div class="info-row">
-<span class="label">Paket</span>
-<span class="value">Süper Eko Paket</span>
-</div>
-<div class="info-row">
-<span class="label">Kabin Bagajı</span>
-<span class="value">Var (55x40x23 cm)</span>
-</div>
-<div class="info-row">
-<span class="label">Koltuk Altı Çanta</span>
-<span class="value">Var (40x30x15 cm, 3 kg)</span>
-</div>
-<div class="info-row">
-<span class="label">Uçak Altı Bagaj</span>
-<span class="value">20 kg</span>
-</div>
-<div class="info-row">
-<span class="label">Check-in Açılış</span>
-<span class="value">16 Ocak 2027, 11:55</span>
-</div>
-</section>
+    <section class="card">
+      <div class="card-header">
+        <h2>Gidiş Uçuşu (Pegasus)</h2>
+        <span class="badge badge-blue">PC1527</span>
+      </div>
+      <div class="flight-route">
+        <span>ADB 11:55</span>
+        <span class="duration">BCN yerel saat</span>
+        <span>BCN 13:30</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Tarih</span>
+        <span class="value">23 Ocak 2027, Cumartesi</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Güzergâh</span>
+        <span class="value">İzmir (ADB) → Barselona (BCN)</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Varış (TSİ)</span>
+        <span class="value">15:30</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Paket</span>
+        <span class="value">Süper Eko Paket</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Kabin Bagajı</span>
+        <span class="value">Var (55x40x23 cm)</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Koltuk Altı Çanta</span>
+        <span class="value">Var (40x30x15 cm, 3 kg)</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Uçak Altı Bagaj</span>
+        <span class="value">20 kg</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Check-in Açılış</span>
+        <span class="value">16 Ocak 2027, 11:55</span>
+      </div>
+    </section>
 
-<section class="card">
-<div class="card-header">
-<h2>Dönüş Uçuşu (Pegasus)</h2>
-<span class="badge badge-blue">PC1528</span>
-</div>
-<div class="flight-route">
-<span>BCN 13:30</span>
-<span class="duration">3sa 10dk</span>
-<span>ADB 18:40</span>
-</div>
-<div class="info-row">
-<span class="label">Tarih</span>
-<span class="value">3 Şubat 2027, Çarşamba</span>
-</div>
-<div class="info-row">
-<span class="label">Güzergâh</span>
-<span class="value">Barselona (BCN) → İzmir (ADB)</span>
-</div>
-<div class="info-row">
-<span class="label">PNR Numaraları</span>
-<span class="value">24KQKG / 24KTR2</span>
-</div>
-<div class="info-row">
-<span class="label">Paket</span>
-<span class="value">Süper Eko Paket</span>
-</div>
-<div class="info-row">
-<span class="label">Bagaj Hakkı</span>
-<span class="value">Kabin (55x40x23 cm) + 20 kg</span>
-</div>
-<div class="info-row">
-<span class="label">Check-in Açılış</span>
-<span class="value">27 Ocak 2027, 13:30</span>
-</div>
-</section>
+    <section class="card">
+      <div class="card-header">
+        <h2>Dönüş Uçuşu (Pegasus)</h2>
+        <span class="badge badge-blue">PC1528</span>
+      </div>
+      <div class="flight-route">
+        <span>BCN 13:30</span>
+        <span class="duration">3sa 10dk</span>
+        <span>ADB 18:40</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Tarih</span>
+        <span class="value">3 Şubat 2027, Çarşamba</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Güzergâh</span>
+        <span class="value">Barselona (BCN) → İzmir (ADB)</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Paket</span>
+        <span class="value">Süper Eko Paket</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Bagaj Hakkı</span>
+        <span class="value">Kabin (55x40x23 cm) + 20 kg</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Check-in Açılış</span>
+        <span class="value">27 Ocak 2027, 13:30</span>
+      </div>
+    </section>
 
-<section class="card">
-<div class="card-header">
-<h2>RCD Espanyol Maç & Bilet Takibi</h2>
-<span class="badge">Takip Ediliyor</span>
-</div>
-<div class="info-row">
-<span class="label">Hedef Hafta Sonu</span>
-<span class="value">23–24 Ocak 2027</span>
-</div>
-<div class="info-row">
-<span class="label">Uygun Günler</span>
-<span class="value">Cumartesi akşam / Pazar</span>
-</div>
-<div class="info-row">
-<span class="label">Otomatik Kontrol</span>
-<span class="value">Her gün 09:00</span>
-</div>
-<div class="note">
-Maç günü ve saati kesinleştiğinde ya da biletler satışa çıktığında bu alandaki bilgiler güncellenebilir. Günlük takip aktif.
-</div>
-<a class="btn" href="https://www.rcdespanyol.com" target="_blank" rel="noopener noreferrer">
-RCD Espanyol Resmi Sitesine Git
-</a>
-</section>
+    <section class="card">
+      <div class="card-header">
+        <h2>RCD Espanyol Maç & Bilet Takibi</h2>
+        <span class="badge">Takip Ediliyor</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Hedef Hafta Sonu</span>
+        <span class="value">23–24 Ocak 2027</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Uygun Günler</span>
+        <span class="value">Cumartesi akşam / Pazar</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Otomatik Kontrol</span>
+        <span class="value">Her gün 09:00</span>
+      </div>
+      <div class="note">
+        Maç günü ve saati kesinleştiğinde ya da biletler satışa çıktığında bu alandaki bilgiler güncellenebilir. Günlük takip aktif.
+      </div>
+      <a class="btn" href="https://www.rcdespanyol.com" target="_blank" rel="noopener noreferrer">
+        RCD Espanyol Resmi Sitesine Git
+      </a>
+    </section>
 
-<section class="card">
-<div class="card-header">
-<h2>Önemli Noktalar Haritası</h2>
-<span class="badge badge-blue">Etkileşimli</span>
-</div>
-<div id="map"></div>
-<div class="map-legend">
-<button class="map-chip" onclick="focusPlace('bcn')">✈️ El Prat (BCN)</button>
-<button class="map-chip" onclick="focusPlace('boqueria')">🍓 La Boqueria</button>
-<button class="map-chip" onclick="focusPlace('rcde')">⚽ RCDE Stadium</button>
-</div>
-</section>
-
-<footer>
-Barselona Seyahat Notları · Son güncelleme: 29 Aralık 2026
-</footer>
-</div>
-
-<!-- Leaflet.js JS -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-const places = {
-bcn: {
-name: "Barcelona El Prat Havalimanı (BCN)",
-coords: [41.2974, 2.0833],
-info: "23 Ocak varış: 13:30 (yerel) | 3 Şubat dönüş: 13:30"
-},
-boqueria: {
-name: "La Boqueria Pazarı",
-coords: [41.3816, 2.1716],
-info: "La Rambla üzerinde merkezi nokta ve pazar"
-},
-rcde: {
-name: "RCDE Stadium (Stage Front Stadium)",
-coords: [41.3479, 2.0757],
-info: "RCD Espanyol iç saha maç stadyumu (Cornellà-El Prat)"
-}
-};
-
-const map = L.map("map");
-
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-attribution: "© OpenStreetMap katkıda bulunanlar"
-}).addTo(map);
-
-const markers = {};
-const bounds = [];
-
-Object.entries(places).forEach(([key, place]) => {
-const marker = L.marker(place.coords)
-.addTo(map)
-.bindPopup(<strong&gt;${place.name}</strong><br>${place.info});
-markers[key] = marker;
-bounds.push(place.coords);
-});
-
-map.fitBounds(bounds, { padding: [40, 40] });
-
-function focusPlace(key) {
-const place = places[key];
-if (!place) return;
-map.setView(place.coords, 14, { animate: true });
-markers[key].openPopup();
-}
-</script>
+    <footer>
+      Barselona Seyahat Notları · Son güncelleme: 29 Aralık 2026
+    </footer>
+  </div>
 </body>
 </html>
