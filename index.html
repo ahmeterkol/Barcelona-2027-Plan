@@ -15,11 +15,15 @@
       --accent: #e0f2fe;
       --accent-text: #0c4a6e;
       --border: #e2e8f0;
+      --hero-gradient: linear-gradient(135deg, #0369a1 0%, #0284c7 58%, #ea580c 100%);
+      --hero-shadow: 0 14px 30px rgba(3, 105, 161, 0.25);
       --warm: #ea580c;
       --warm-bg: #ffedd5;
       --warm-text: #9a3412;
+      --warm-border: #fed7aa;
       --green-bg: #dcfce7;
       --green-text: #166534;
+      --green-border: #bbf7d0;
       --soft-bg: #f8fafc;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
@@ -27,17 +31,22 @@
     [data-theme="dark"] {
       --bg: #0f172a;
       --card: #1e293b;
-      --text: #f8fafc;
+      --text: #f1f5f9;
       --muted: #94a3b8;
       --primary: #38bdf8;
       --primary-dark: #0284c7;
-      --accent: #0c4a6e;
-      --accent-text: #e0f2fe;
-      --border: #334155;
-      --warm-bg: #431407;
+      --accent: rgba(56, 189, 248, 0.14);
+      --accent-text: #bae6fd;
+      --border: rgba(148, 163, 184, 0.18);
+      --hero-gradient: linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #9a3412 100%);
+      --hero-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+      --warm: #fb923c;
+      --warm-bg: rgba(251, 146, 60, 0.12);
       --warm-text: #fdba74;
-      --green-bg: #052e16;
+      --warm-border: rgba(251, 146, 60, 0.28);
+      --green-bg: rgba(74, 222, 128, 0.12);
       --green-text: #86efac;
+      --green-border: rgba(74, 222, 128, 0.25);
       --soft-bg: #0f172a;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
@@ -64,12 +73,12 @@
 
     .hero {
       position: relative;
-      background: linear-gradient(135deg, #0369a1 0%, #0284c7 58%, #ea580c 100%);
+      background: var(--hero-gradient);
       color: #fff;
       border-radius: 22px;
       padding: 26px 20px 22px;
       margin-bottom: 16px;
-      box-shadow: 0 14px 30px rgba(3, 105, 161, 0.25);
+      box-shadow: var(--hero-shadow);
       overflow: hidden;
     }
 
@@ -77,8 +86,8 @@
       position: absolute;
       top: 16px;
       right: 16px;
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       color: #fff;
       border-radius: 999px;
       padding: 6px 12px;
@@ -90,7 +99,7 @@
 
     .hero-tag {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
       font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.4px;
@@ -115,8 +124,8 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      background: rgba(15, 23, 42, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 14px;
       padding: 10px;
       text-align: center;
@@ -159,9 +168,13 @@
 
     .tab-btn.active {
       background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      color: #0f172a;
+      border-color: transparent;
       box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+    }
+
+    :root:not([data-theme="dark"]) .tab-btn.active {
+      color: #fff;
     }
 
     .panel {
@@ -206,11 +219,26 @@
       padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
+      border: 1px solid transparent;
     }
 
-    .badge-blue { background: var(--accent); color: var(--accent-text); }
-    .badge-green { background: var(--green-bg); color: var(--green-text); }
-    .badge-warm { background: var(--warm-bg); color: var(--warm-text); }
+    .badge-blue {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: rgba(56, 189, 248, 0.22);
+    }
+
+    .badge-green {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .badge-warm {
+      background: var(--warm-bg);
+      color: var(--warm-text);
+      border-color: var(--warm-border);
+    }
 
     .flight-visual {
       background: var(--soft-bg);
@@ -288,6 +316,7 @@
     .note {
       background: var(--accent);
       color: var(--accent-text);
+      border: 1px solid rgba(56, 189, 248, 0.2);
       font-size: 0.85rem;
       padding: 11px 13px;
       border-radius: 12px;
@@ -297,6 +326,7 @@
     .note-warm {
       background: var(--warm-bg);
       color: var(--warm-text);
+      border: 1px solid var(--warm-border);
       font-size: 0.85rem;
       padding: 11px 13px;
       border-radius: 12px;
@@ -428,7 +458,7 @@
 <body>
   <div class="container">
     <header class="hero">
-      <button class="theme-btn" id="themeToggle" type="button">🌙 Gece</button>
+      <button class="theme-btn" id="themeToggle" type="button">🌙 Koyu Tema</button>
       <div class="hero-tag">🇪🇸 23 Ocak – 3 Şubat 2027</div>
       <h1>Barselona 2027</h1>
       <p>Uçuşlar, konaklama alternatifleri, gemi turu, Espanyol ve Sagrada Família</p>
@@ -952,12 +982,12 @@
       });
     });
 
-    // Gece / Gündüz modu
+    // Açık / Koyu tema
     const themeToggle = document.getElementById("themeToggle");
     themeToggle.addEventListener("click", () => {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
-      themeToggle.textContent = isDark ? "🌙 Gece" : "☀️ Gündüz";
+      themeToggle.textContent = isDark ? "🌙 Koyu Tema" : "☀️ Açık Tema";
     });
 
     // 23 Ocak 2027 11:55 (TSİ +03:00) geri sayım
