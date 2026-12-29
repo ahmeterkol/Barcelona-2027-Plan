@@ -202,6 +202,34 @@
       margin-bottom: 14px;
     }
 
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pegasus-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fdc600;
+      color: #1e293b;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(253, 198, 0, 0.3);
+    }
+
+    .pegasus-logo svg {
+      width: 14px;
+      height: 14px;
+      fill: #1e293b;
+    }
+
     .card h2 {
       font-size: 1.06rem;
       color: var(--text);
@@ -476,7 +504,15 @@
     <section class="panel active" id="panel-ucuslar">
       <div class="card">
         <div class="card-header">
-          <h2>Gidiş Uçuşu · Pegasus</h2>
+          <div class="card-title-group">
+            <span class="pegasus-logo" aria-label="Pegasus">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 6c-3.5 0-6.8 1.4-9.2 3.8l-1.3 1.3-6.2-2.2-1.8 1.8 4.9 3.6-2.8 2.8-2.3-.5L2 17.9l3.3 1.3L6.6 22l1.3-1.3-.5-2.3 2.8-2.8 3.6 4.9 1.8-1.8-2.2-6.2 1.3-1.3C17.1 8.8 19.4 7.8 22 7.8V6z"/>
+              </svg>
+              Pegasus
+            </span>
+            <h2>Gidiş Uçuşu</h2>
+          </div>
           <span class="badge badge-blue">PC1527</span>
         </div>
         <div class="flight-visual">
@@ -524,7 +560,15 @@
 
       <div class="card">
         <div class="card-header">
-          <h2>Dönüş Uçuşu · Pegasus</h2>
+          <div class="card-title-group">
+            <span class="pegasus-logo" aria-label="Pegasus">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 6c-3.5 0-6.8 1.4-9.2 3.8l-1.3 1.3-6.2-2.2-1.8 1.8 4.9 3.6-2.8 2.8-2.3-.5L2 17.9l3.3 1.3L6.6 22l1.3-1.3-.5-2.3 2.8-2.8 3.6 4.9 1.8-1.8-2.2-6.2 1.3-1.3C17.1 8.8 19.4 7.8 22 7.8V6z"/>
+              </svg>
+              Pegasus
+            </span>
+            <h2>Dönüş Uçuşu</h2>
+          </div>
           <span class="badge badge-blue">PC1528</span>
         </div>
         <div class="flight-visual">
