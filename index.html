@@ -408,12 +408,12 @@
       margin-bottom: 2px;
     }
 
-    /* Açılır-Kapanır Gemi Günleri */
+    /* Açılır-Kapanır Akordeonlar (Oteller & Gemi Günleri) */
     .day-accordion {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       overflow: hidden;
       box-shadow: var(--shadow);
     }
@@ -421,13 +421,13 @@
     .day-accordion summary {
       list-style: none;
       cursor: pointer;
-      padding: 14px 16px;
+      padding: 15px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       user-select: none;
     }
 
@@ -458,9 +458,26 @@
     }
 
     .day-body {
-      padding: 0 16px 16px;
+      padding: 14px 16px 16px;
       border-top: 1px solid var(--border);
       font-size: 0.89rem;
+    }
+
+    .sub-card {
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .sub-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-card h3 {
+      font-size: 0.98rem;
+      color: var(--text);
     }
 
     footer {
@@ -595,69 +612,165 @@
       </div>
     </section>
 
-    <!-- OTELLER -->
+    <!-- OTELLER (Tarihsel Akordeon Gruplu) -->
     <section class="panel" id="panel-oteller">
-      <div class="card">
-        <div class="card-header">
-          <h2>Alternatif 1 · Ibis Plaza Glòries 22@</h2>
-          <span class="badge badge-green">Ücretsiz İptal</span>
-        </div>
-        <div class="info-row">
-          <span class="label">Giriş / Çıkış</span>
-          <span class="value">23 Oca (14:00+) – 25 Oca (12:00)</span>
-        </div>
-        <div class="info-row">
-          <span class="label">Oda</span>
-          <span class="value">Çift Kişilik + İlave Yatak</span>
-        </div>
-        <div class="info-row">
-          <span class="label">Toplam Ücret</span>
-          <span class="value">€247,70 (Vergiler dahil)</span>
-        </div>
-        <div class="info-row">
-          <span class="label">Ödeme</span>
-          <span class="value">Tesiste ödeme (Ön ödeme yok)</span>
-        </div>
-        <div class="info-row">
-          <span class="label">Adres</span>
-          <span class="value">Ciutat de Granada, 99, Sant Martí</span>
-        </div>
-        <div class="info-row">
-          <span class="label">Telefon</span>
-          <span class="value">+34 933 007 777</span>
-        </div>
-        <div class="note">
-          Ücretsiz iptal son günü: <strong>22 Ocak 2027, 23:59</strong>. Dağılım: Oda €197,18 + KDV €19,72 + Şehir Vergisi €30,80.
-        </div>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ibis+Barcelona+Plaza+Glories+22%40+Ciutat+de+Granada+99+Barcelona" target="_blank" rel="noopener noreferrer">
-          📍 Google Haritalar'da Aç
-        </a>
-      </div>
+      <details class="day-accordion" name="otel-grup" open>
+        <summary>
+          <span class="day-summary-left">
+            <span>Gemi Öncesi · 23 – 25 Ocak 2027</span>
+            <small>2 alternatif aktif · 2 gece</small>
+          </span>
+          <span class="day-chevron">▼</span>
+        </summary>
+        <div class="day-body">
+          <div class="sub-card">
+            <div class="card-header">
+              <h3>Alternatif 1 · Ibis Plaza Glòries 22@</h3>
+              <span class="badge badge-green">Ücretsiz İptal</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Giriş / Çıkış</span>
+              <span class="value">23 Oca (14:00+) – 25 Oca (12:00)</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Oda</span>
+              <span class="value">Çift Kişilik + İlave Yatak</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Toplam Ücret</span>
+              <span class="value">€247,70 (Vergiler dahil)</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Ödeme</span>
+              <span class="value">Tesiste ödeme (Ön ödeme yok)</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Adres</span>
+              <span class="value">Ciutat de Granada, 99, Sant Martí</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Telefon</span>
+              <span class="value">+34 933 007 777</span>
+            </div>
+            <div class="note">
+              Ücretsiz iptal son günü: <strong>22 Ocak 2027, 23:59</strong>. Dağılım: Oda €197,18 + KDV €19,72 + Şehir Vergisi €30,80.
+            </div>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ibis+Barcelona+Plaza+Glories+22%40+Ciutat+de+Granada+99+Barcelona" target="_blank" rel="noopener noreferrer">
+              📍 Google Haritalar'da Aç
+            </a>
+          </div>
 
-      <div class="card">
-        <div class="card-header">
-          <h2>Alternatif 2 · Ella Hostel Boqueria</h2>
-          <span class="badge badge-blue">Merkezi</span>
+          <div class="sub-card">
+            <div class="card-header">
+              <h3>Alternatif 2 · Ella Hostel Boqueria</h3>
+              <span class="badge badge-blue">Merkezi</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Tarih</span>
+              <span class="value">23 – 25 Ocak 2027</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Adres</span>
+              <span class="value">Calle Tallers, 6 principal 1ª, 08001</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Telefon</span>
+              <span class="value">+34 933 510 606 / +34 935 005 999</span>
+            </div>
+            <div class="note">
+              Çocuk aynı yatakta uyursa ekstra ücret yok. Çocuk formu tamamlandı.
+            </div>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ella+Hostel+Barcelona+Calle+Tallers+6+08001+Barcelona" target="_blank" rel="noopener noreferrer">
+              📍 Google Haritalar'da Aç
+            </a>
+          </div>
         </div>
-        <div class="info-row">
-          <span class="label">Tarih</span>
-          <span class="value">23 – 25 Ocak 2027</span>
+      </details>
+
+      <details class="day-accordion" name="otel-grup">
+        <summary>
+          <span class="day-summary-left">
+            <span>Gemi Sonrası · 1 – 3 Şubat 2027</span>
+            <small>2 alternatif aktif · 2 gece</small>
+          </span>
+          <span class="day-chevron">▼</span>
+        </summary>
+        <div class="day-body">
+          <div class="sub-card">
+            <div class="card-header">
+              <h3>Alternatif 1 · Ella Hostel Boqueria</h3>
+              <span class="badge badge-green">Ücretsiz İptal</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Onay No</span>
+              <span class="value">6323027344</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Giriş / Çıkış</span>
+              <span class="value">1 Şub (15:00–00:00) – 3 Şub (02:00–11:00)</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Oda</span>
+              <span class="value">Üç Kişilik Oda · Özel Banyolu</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Toplam Ücret</span>
+              <span class="value">€335,78 (Vergi & temizlik dahil)</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Ödeme Durumu</span>
+              <span class="value">€199,73 ödendi · €105,25 kalan</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Adres</span>
+              <span class="value">La Ramblas 114, Ciutat Vella, 08002</span>
+            </div>
+            <div class="note">
+              Ücretsiz iptal son günü: <strong>28 Ocak 2027, 23:59 (CET)</strong>. €30,80 şehir vergisi ve €15 temizlik ücreti dahildir.
+            </div>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=La+Ramblas+114+Ciutat+Vella+08002+Barcelona" target="_blank" rel="noopener noreferrer">
+              📍 Google Haritalar'da Aç
+            </a>
+          </div>
+
+          <div class="sub-card">
+            <div class="card-header">
+              <h3>Alternatif 2 · Hostal Delfos</h3>
+              <span class="badge badge-warm">Ücretsiz İptal</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Onay No</span>
+              <span class="value">5722772215</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Giriş / Çıkış</span>
+              <span class="value">1 Şub (13:00+) – 3 Şub (12:00)</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Oda</span>
+              <span class="value">Basic Üç Kişilik · Ortak Banyolu</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Toplam Ücret</span>
+              <span class="value">€282,80 (Şehir vergisi dahil)</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Ödeme Durumu</span>
+              <span class="value">€0 ödendi · €252 kalan</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Adres</span>
+              <span class="value">Ronda Sant Antoni, 61, Eixample, 08011</span>
+            </div>
+            <div class="note-warm">
+              Ücretsiz iptal son günü: <strong>26 Ocak 2027, 23:59 (CET)</strong>. Çift ödeme olmaması için karar verdiğinizde diğerini iptal etmeyi unutmayın.
+            </div>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hostal+Delfos+Ronda+Sant+Antoni+61+Eixample+08011+Barcelona" target="_blank" rel="noopener noreferrer">
+              📍 Google Haritalar'da Aç
+            </a>
+          </div>
         </div>
-        <div class="info-row">
-          <span class="label">Adres</span>
-          <span class="value">Calle Tallers, 6 principal 1ª, 08001</span>
-        </div>
-        <div class="info-row">
-          <span class="label">Telefon</span>
-          <span class="value">+34 933 510 606 / +34 935 005 999</span>
-        </div>
-        <div class="note">
-          Çocuk aynı yatakta uyursa ekstra ücret yok. Çocuk formu tamamlandı.
-        </div>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ella+Hostel+Barcelona+Calle+Tallers+6+08001+Barcelona" target="_blank" rel="noopener noreferrer">
-          📍 Google Haritalar'da Aç
-        </a>
-      </div>
+      </details>
     </section>
 
     <!-- GEMİ TURU -->
