@@ -379,12 +379,21 @@
       padding: 12px 16px;
       border-radius: 12px;
       margin-top: 14px;
+      border: none;
+      cursor: pointer;
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
     .btn:hover {
       opacity: 0.94;
       transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      margin-top: 10px;
+      width: auto;
     }
 
     .mini-grid {
@@ -408,7 +417,7 @@
       margin-bottom: 2px;
     }
 
-    /* Açılır-Kapanır Akordeonlar (Oteller & Gemi Günleri) */
+    /* Açılır-Kapanır Akordeonlar (Oteller, Gemi & Hava Durumu) */
     .day-accordion {
       background: var(--card);
       border: 1px solid var(--border);
@@ -1048,143 +1057,19 @@
       </details>
     </section>
 
-    <!-- HAVA DURUMU (Gün Gün Tarihsel İklim Analizi) -->
+    <!-- HAVA DURUMU (Dinamik Open-Meteo Entegrasyonu) -->
     <section class="panel" id="panel-hava">
       <div class="card">
         <div class="card-header">
-          <h2>Gün Gün Hava Durumu Analizi</h2>
-          <span class="badge badge-blue">Ocak Sonu Ort.</span>
+          <h2>Canlı Hava Durumu</h2>
+          <span class="badge badge-green" id="weatherStatusBadge">Yükleniyor...</span>
         </div>
-        <div class="note">
-          Tarihlere henüz olduğu için aşağıdaki veriler her şehrin <strong>Ocak sonu – Şubat başı uzun yıllar iklim ortalamalarıdır</strong>. Kesin hava durumu için seyahate 1 hafta kala güncellenebilir.
+        <div class="note" id="weatherInfoNote">
+          <strong>Open-Meteo API</strong> üzerinden tüm durakların verileri canlı çekiliyor. Seyahate 16 günden az kaldığında otomatik olarak ilgili günün gerçek tahminini, daha önce ise şehrin <strong>şu anki canlı hava durumunu</strong> gösterir.
         </div>
+        <button class="btn btn-sm" id="refreshWeatherBtn" type="button">🔄 Yenile</button>
       </div>
-
-      <details class="day-accordion" name="hava-gun" open>
-        <summary>
-          <span class="day-summary-left">
-            <span>23 – 25 Ocak · Barselona (Gemi Öncesi)</span>
-            <small>🌤️ 6°C / 14°C · Hafif serin, bol güneşli</small>
-          </span>
-          <span class="day-chevron">▼</span>
-        </summary>
-        <div class="day-body">
-          <div class="info-row"><span class="label">Gündüz / Gece</span><span class="value">14°C / 6°C</span></div>
-          <div class="info-row"><span class="label">Yağış & Nem</span><span class="value">Düşük (~40 mm/ay) · %70</span></div>
-          <div class="info-row"><span class="label">Rüzgâr</span><span class="value">Hafif esintili (8 km/sa)</span></div>
-          <div class="note">Katmanlı giyim yeterli. Sabah erken Sagrada Família sırası serin olur; güneş çıktığında oldukça keyifli.</div>
-        </div>
-      </details>
-
-      <details class="day-accordion" name="hava-gun">
-        <summary>
-          <span class="day-summary-left">
-            <span>26 Ocak Salı · Palma de Mallorca</span>
-            <small>🌤️ 8°C / 15°C · Ilıman, hafif rüzgârlı</small>
-          </span>
-          <span class="day-chevron">▼</span>
-        </summary>
-        <div class="day-body">
-          <div class="info-row"><span class="label">Gündüz / Gece</span><span class="value">15°C / 8°C</span></div>
-          <div class="info-row"><span class="label">Yağış & Nem</span><span class="value">Seyrek (~21–35 mm/ay) · %70–78</span></div>
-          <div class="info-row"><span class="label">Rüzgâr</span><span class="value">Orta (15 km/sa)</span></div>
-          <div class="note">Bellver Kalesi tepesi daha esintili hissedebilir; ince bir rüzgârlık/bere iş görür.</div>
-        </div>
-      </details>
-
-      <details class="day-accordion" name="hava-gun">
-        <summary>
-          <span class="day-summary-left">
-            <span>27 Ocak Çarşamba · Seyir Halinde (Akdeniz)</span>
-            <small>🌊 Açık deniz · Rüzgârlı & serin güverte</small>
-          </span>
-          <span class="day-chevron">▼</span>
-        </summary>
-        <div class="day-body">
-          <div class="info-row"><span class="label">Beklenen Sıcaklık</span><span class="value">11°C – 14°C</span></div>
-          <div class="info-row"><span class="label">Deniz Suyu</span><span class="value">~14°C – 15°C</span></div>
-          <div class="note">Açık güvertede rüzgâr soğutucu olur; kapalı alanlar ve iç mekân aktiviteleri için rahat giyim uygun.</div>
-        </div>
-      </details>
-
-      <details class="day-accordion" name="hava-gun">
-        <summary>
-          <span class="day-summary-left">
-            <span>28 Ocak Perşembe · Palermo</span>
-            <small>⛅ 10°C / 15°C · Rotanın en ılıman durağı</small>
-          </span>
-          <span class="day-chevron">▼</span>
-        </summary>
-        <div class="day-body">
-          <div class="info-row"><span class="label">Gündüz / Gece</span><span class="value">15°C / 10°C</span></div>
-          <div class="info-row"><span class="label">Yağış</span><span class="value">Orta (~88 mm/ay · kısa sağanak olasılığı)</span></div>
-          <div class="info-row"><span class="label">Nem</span><span class="value">%70</span></div>
-          <div class="note">Gezi için çok konforlu sıcaklık. Ani kısa yağışa karşı küçük bir katlanır şemsiye çantada bulunsun.</div>
-        </div>
-      </details>
-
-      <details class="day-accordion" name="hava-gun">
-        <summary>
-          <span class="day-summary-left">
-            <span>29 Ocak Cuma · Civitavecchia | Roma</span>
-            <small>⛅ 7°C / 13°C · Serin ve esintili</small>
-          </span>
-          <span class="day-chevron">▼</span>
-        </summary>
-        <div class="day-body">
-          <div class="info-row"><span class="label">Gündüz / Gece</span><span class="value">13°C / 7°C</span></div>
-          <div class="info-row"><span class="label">Yağış İhtimali</span><span class="value">%22–23 (hafif yağmur olasılığı)</span></div>
-          <div class="info-row"><span class="label">Rüzgâr</span><span class="value">Orta–kuvvetli (17–23 km/sa)</span></div>
-          <div class="note">Roma'da gün boyu yürüyüş için mont, atkı ve su geçirmez/rahat yürüyüş ayakkabısı önerilir.</div>
-        </div>
-      </details>
-
-      <details class="day-accordion" name="hava-gun">
-        <summary>
-          <span class="day-summary-left">
-            <span>30 Ocak Cumartesi · Savona</span>
-            <small>☁️ 5°C / 12°C · Soğuk, hafif rüzgâr</small>
-          </span>
-          <span class="day-chevron">▼</span>
-        </summary>
-        <div class="day-body">
-          <div class="info-row"><span class="label">Gündüz / Gece</span><span class="value">12°C / 5°C</span></div>
-          <div class="info-row"><span class="label">Yağış İhtimali</span><span class="value">Düşük (%15–17)</span></div>
-          <div class="info-row"><span class="label">Rüzgâr</span><span class="value">Hafif (12 km/sa)</span></div>
-          <div class="note">Kuzey İtalya kıyı şeridi daha serindir; kalın katman ve eldiven/bere faydalı olabilir.</div>
-        </div>
-      </details>
-
-      <details class="day-accordion" name="hava-gun">
-        <summary>
-          <span class="day-summary-left">
-            <span>31 Ocak Pazar · Marsilya</span>
-            <small>💨 3°C / 11°C · Rotanın en soğuk & rüzgârlı günü</small>
-          </span>
-          <span class="day-chevron">▼</span>
-        </summary>
-        <div class="day-body">
-          <div class="info-row"><span class="label">Gündüz / Gece</span><span class="value">11°C / 3°C</span></div>
-          <div class="info-row"><span class="label">Yağış İhtimali</span><span class="value">%16–31</span></div>
-          <div class="info-row"><span class="label">Rüzgâr</span><span class="value">Kuvvetli / Mistral esintili (20+ km/sa)</span></div>
-          <div class="note-warm">Kuzeyden esen rüzgâr hissedilen sıcaklığı düşürür. Rüzgâr kesen mont, şapka ve atkı mutlaka yanınızda olsun.</div>
-        </div>
-      </details>
-
-      <details class="day-accordion" name="hava-gun">
-        <summary>
-          <span class="day-summary-left">
-            <span>1 – 3 Şubat · Barselona (Gemi Sonrası)</span>
-            <small>🌤️ 6°C / 14°C · Şubat başı ılıman kış</small>
-          </span>
-          <span class="day-chevron">▼</span>
-        </summary>
-        <div class="day-body">
-          <div class="info-row"><span class="label">Gündüz / Gece</span><span class="value">14°C / 6°C</span></div>
-          <div class="info-row"><span class="label">Yağış</span><span class="value">Düşük (~27–32 mm/ay)</span></div>
-          <div class="note">Ocak sonuna göre çok hafif daha yumuşak. Dönüş uçuşu günü de benzer şekilde serin ve güneşli geçmeye yatkın.</div>
-        </div>
-      </details>
+      <div id="weatherContainer"></div>
     </section>
 
     <!-- ESPANYOL -->
@@ -1317,6 +1202,222 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // =============================================
+    // DİNAMİK HAVA DURUMU (Open-Meteo API)
+    // =============================================
+    const weatherStops = [
+      {
+        title: "23 – 25 Ocak · Barselona (Gemi Öncesi)",
+        date: "2027-01-24",
+        lat: 41.3851,
+        lon: 2.1734,
+        tip: "Katmanlı giyim yeterli. Sabah erken Sagrada Família sırası serin olur; güneş çıktığında oldukça keyifli.",
+        isSea: false
+      },
+      {
+        title: "26 Ocak Salı · Palma de Mallorca",
+        date: "2027-01-26",
+        lat: 39.5696,
+        lon: 2.6502,
+        tip: "Bellver Kalesi tepesi daha esintili hissedebilir; ince bir rüzgârlık/bere iş görür.",
+        isSea: false
+      },
+      {
+        title: "27 Ocak Çarşamba · Seyir Halinde (Akdeniz)",
+        date: "2027-01-27",
+        isSea: true,
+        tip: "Açık güvertede rüzgâr soğutucu olur; kapalı alanlar ve iç mekân aktiviteleri için rahat giyim uygun."
+      },
+      {
+        title: "28 Ocak Perşembe · Palermo",
+        date: "2027-01-28",
+        lat: 38.1157,
+        lon: 13.3615,
+        tip: "Gezi için çok konforlu sıcaklık. Ani kısa yağışa karşı küçük bir katlanır şemsiye çantada bulunsun.",
+        isSea: false
+      },
+      {
+        title: "29 Ocak Cuma · Civitavecchia | Roma",
+        date: "2027-01-29",
+        lat: 42.0938,
+        lon: 11.7923,
+        tip: "Roma'da gün boyu yürüyüş için mont, atkı ve su geçirmez/rahat yürüyüş ayakkabısı önerilir.",
+        isSea: false
+      },
+      {
+        title: "30 Ocak Cumartesi · Savona",
+        date: "2027-01-30",
+        lat: 44.3091,
+        lon: 8.4772,
+        tip: "Kuzey İtalya kıyı şeridi daha serindir; kalın katman ve eldiven/bere faydalı olabilir.",
+        isSea: false
+      },
+      {
+        title: "31 Ocak Pazar · Marsilya",
+        date: "2027-01-31",
+        lat: 43.2965,
+        lon: 5.3698,
+        tip: "Kuzeyden esen Mistral rüzgârı hissedilen sıcaklığı düşürür. Rüzgâr kesen mont, şapka ve atkı mutlaka yanınızda olsun.",
+        isSea: false
+      },
+      {
+        title: "1 – 3 Şubat · Barselona (Gemi Sonrası)",
+        date: "2027-02-02",
+        lat: 41.3851,
+        lon: 2.1734,
+        tip: "Ocak sonuna göre çok hafif daha yumuşak. Dönüş uçuşu günü de benzer şekilde serin ve güneşli geçmeye yatkın.",
+        isSea: false
+      }
+    ];
+
+    function wmoToInfo(code) {
+      const map = {
+        0: ["☀️", "Açık & Güneşli"],
+        1: ["🌤️", "Az Bulutlu"],
+        2: ["⛅", "Parçalı Bulutlu"],
+        3: ["☁️", "Kapalı"],
+        45: ["🌫️", "Sisli"],
+        48: ["🌫️", "Kırağılı Sis"],
+        51: ["🌦️", "Hafif Çisenti"],
+        53: ["🌦️", "Çisenti"],
+        55: ["🌧️", "Yoğun Çisenti"],
+        61: ["🌦️", "Hafif Yağmur"],
+        63: ["🌧️", "Yağmurlu"],
+        65: ["🌧️", "Kuvvetli Yağmur"],
+        71: ["🌨️", "Hafif Kar"],
+        73: ["❄️", "Kar Yağışlı"],
+        80: ["🌦️", "Hafif Sağanak"],
+        81: ["🌧️", "Sağanak Yağış"],
+        82: ["⛈️", "Şiddetli Sağanak"],
+        95: ["⛈️", "Gök Gürültülü Fırtına"]
+      };
+      return map[code] || ["🌤️", "Değişken"];
+    }
+
+    async function loadDynamicWeather() {
+      const container = document.getElementById("weatherContainer");
+      const statusBadge = document.getElementById("weatherStatusBadge");
+      const infoNote = document.getElementById("weatherInfoNote");
+
+      statusBadge.textContent = "Güncelleniyor...";
+      statusBadge.className = "badge badge-blue";
+      container.innerHTML = "";
+
+      const nowTime = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+      let forecastUsedCount = 0;
+
+      for (let i = 0; i < weatherStops.length; i++) {
+        const stop = weatherStops[i];
+
+        if (stop.isSea) {
+          container.insertAdjacentHTML("beforeend", `
+            <details class="day-accordion" name="hava-gun">
+              <summary>
+                <span class="day-summary-left">
+                  <span>${stop.title}</span>
+                  <small>🌊 Açık deniz · Rüzgârlı & serin güverte</small>
+                </span>
+                <span class="day-chevron">▼</span>
+              </summary>
+              <div class="day-body">
+                <div class="info-row"><span class="label">Beklenen Sıcaklık</span><span class="value">11°C – 14°C</span></div>
+                <div class="info-row"><span class="label">Deniz Suyu</span><span class="value">~14°C – 15°C</span></div>
+                <div class="note">${stop.tip}</div>
+              </div>
+            </details>
+          `);
+          continue;
+        }
+
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${stop.lat}&longitude=${stop.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&forecast_days=16&timezone=auto`;
+          const res = await fetch(url);
+          const data = await res.json();
+
+          const dateIndex = data.daily?.time?.indexOf(stop.date);
+          const hasTripForecast = dateIndex !== undefined && dateIndex !== -1;
+
+          if (hasTripForecast) {
+            forecastUsedCount++;
+            const [icon, desc] = wmoToInfo(data.daily.weather_code[dateIndex]);
+            const tMax = Math.round(data.daily.temperature_2m_max[dateIndex]);
+            const tMin = Math.round(data.daily.temperature_2m_min[dateIndex]);
+            const rainProb = data.daily.precipitation_probability_max[dateIndex] ?? "-";
+            const windMax = Math.round(data.daily.wind_speed_10m_max[dateIndex]);
+
+            container.insertAdjacentHTML("beforeend", `
+              <details class="day-accordion" name="hava-gun" ${i === 0 ? "open" : ""}>
+                <summary>
+                  <span class="day-summary-left">
+                    <span>${stop.title}</span>
+                    <small>${icon} ${tMin}°C / ${tMax}°C · ${desc} (Tahmin)</small>
+                  </span>
+                  <span class="day-chevron">▼</span>
+                </summary>
+                <div class="day-body">
+                  <div class="info-row"><span class="label">Durum</span><span class="value">${icon} ${desc}</span></div>
+                  <div class="info-row"><span class="label">Gündüz / Gece</span><span class="value">${tMax}°C / ${tMin}°C</span></div>
+                  <div class="info-row"><span class="label">Yağış İhtimali</span><span class="value">%${rainProb}</span></div>
+                  <div class="info-row"><span class="label">Maks. Rüzgâr</span><span class="value">${windMax} km/sa</span></div>
+                  <div class="note">${stop.tip}</div>
+                </div>
+              </details>
+            `);
+          } else {
+            const [icon, desc] = wmoToInfo(data.current.weather_code);
+            const curTemp = Math.round(data.current.temperature_2m);
+            const humidity = data.current.relative_humidity_2m;
+            const wind = Math.round(data.current.wind_speed_10m);
+
+            container.insertAdjacentHTML("beforeend", `
+              <details class="day-accordion" name="hava-gun" ${i === 0 ? "open" : ""}>
+                <summary>
+                  <span class="day-summary-left">
+                    <span>${stop.title}</span>
+                    <small>${icon} Şu an: ${curTemp}°C · ${desc}</small>
+                  </span>
+                  <span class="day-chevron">▼</span>
+                </summary>
+                <div class="day-body">
+                  <div class="info-row"><span class="label">Anlık Sıcaklık</span><span class="value">${curTemp}°C (${icon} ${desc})</span></div>
+                  <div class="info-row"><span class="label">Nem</span><span class="value">%${humidity}</span></div>
+                  <div class="info-row"><span class="label">Rüzgâr</span><span class="value">${wind} km/sa</span></div>
+                  <div class="note">${stop.tip}</div>
+                </div>
+              </details>
+            `);
+          }
+        } catch (err) {
+          container.insertAdjacentHTML("beforeend", `
+            <details class="day-accordion" name="hava-gun" ${i === 0 ? "open" : ""}>
+              <summary>
+                <span class="day-summary-left">
+                  <span>${stop.title}</span>
+                  <small>⚠️ Veri alınamadı</small>
+                </span>
+                <span class="day-chevron">▼</span>
+              </summary>
+              <div class="day-body">
+                <div class="note-warm">İnternet bağlantısı veya API erişimi nedeniyle güncel veri çekilemedi. Yukarıdaki Yenile butonunu deneyebilirsiniz.</div>
+              </div>
+            </details>
+          `);
+        }
+      }
+
+      statusBadge.textContent = `Canlı · ${nowTime}`;
+      statusBadge.className = "badge badge-green";
+
+      if (forecastUsedCount > 0) {
+        infoNote.innerHTML = `<strong>${forecastUsedCount} durak</strong> için ilgili tarihin gerçek meteorolojik tahmini yüklendi. Diğer günler için anlık canlı veri gösteriliyor.`;
+      } else {
+        infoNote.innerHTML = `Seyahate 16 günden fazla olduğu için şehirlerin <strong>şu anki canlı hava durumu</strong> gösteriliyor. 7 Ocak'tan itibaren otomatik olarak gezi günlerinin tahmini gelecektir.`;
+      }
+    }
+
+    document.getElementById("refreshWeatherBtn").addEventListener("click", loadDynamicWeather);
+    loadDynamicWeather();
   </script>
 </body>
 </html>
