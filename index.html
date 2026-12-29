@@ -362,6 +362,61 @@
       margin-bottom: 2px;
     }
 
+    /* Açılır-Kapanır Gemi Günleri */
+    .day-accordion {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .day-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      user-select: none;
+    }
+
+    .day-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .day-summary-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .day-summary-left small {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .day-chevron {
+      font-size: 0.8rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .day-accordion[open] .day-chevron {
+      transform: rotate(180deg);
+    }
+
+    .day-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.89rem;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -376,7 +431,7 @@
       <button class="theme-btn" id="themeToggle" type="button">🌙 Gece</button>
       <div class="hero-tag">🇪🇸 23 Ocak – 3 Şubat 2027</div>
       <h1>Barselona 2027</h1>
-      <p>Uçuşlar, konaklama alternatifleri, Espanyol maç takibi ve Sagrada Família</p>
+      <p>Uçuşlar, konaklama alternatifleri, gemi turu, Espanyol ve Sagrada Família</p>
 
       <div class="countdown" id="countdown">
         <div class="cd-box"><strong id="cd-days">--</strong><span>Gün</span></div>
@@ -389,6 +444,7 @@
     <nav class="tabs" aria-label="Bölümler">
       <button class="tab-btn active" data-tab="ucuslar">✈️ Uçuşlar</button>
       <button class="tab-btn" data-tab="oteller">🏨 Oteller</button>
+      <button class="tab-btn" data-tab="gemi">🚢 Gemi</button>
       <button class="tab-btn" data-tab="mac">⚽ Espanyol</button>
       <button class="tab-btn" data-tab="sagrada">⛪ Sagrada</button>
     </nav>
@@ -545,6 +601,249 @@
           Çocuk aynı yatakta uyursa ekstra ücret yok. Çocuk formu tamamlandı.
         </div>
       </div>
+    </section>
+
+    <!-- GEMİ TURU -->
+    <section class="panel" id="panel-gemi">
+      <div class="card">
+        <div class="card-header">
+          <h2>Costa Cruises · Gemi Turu</h2>
+          <span class="badge badge-blue">25 Oca – 1 Şub</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Biniş / İniş Limanı</span>
+          <span class="value">Barselona (BCN)</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Tarih Aralığı</span>
+          <span class="value">25 Ocak – 1 Şubat 2027</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Durum</span>
+          <span class="value">Online web check-in hatırlatması var</span>
+        </div>
+        <div class="note">
+          Aşağıdaki günlere dokunarak her günün liman ve saat detaylarını açıp kapatabilirsin.
+        </div>
+      </div>
+
+      <details class="day-accordion" open>
+        <summary>
+          <span class="day-summary-left">
+            <span>1. Gün · 25 Ocak Pazartesi</span>
+            <small>Barselona · Biniş 14:30 | Kalkış 19:00</small>
+          </span>
+          <span class="day-chevron">▼</span>
+        </summary>
+        <div class="day-body">
+          <div class="info-row">
+            <span class="label">Liman</span>
+            <span class="value">Barselona</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Gemi Varış</span>
+            <span class="value">09:00</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Gemiye Biniş</span>
+            <span class="value">14:30</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Herkes Gemide</span>
+            <span class="value">18:30</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Kalkış</span>
+            <span class="value">19:00</span>
+          </div>
+          <div class="note-warm">
+            Otelden çıkış (12:00'ye kadar) sonrası limana geçiş ve web check-in belgeleriyle 14:30'da biniş.
+          </div>
+        </div>
+      </details>
+
+      <details class="day-accordion">
+        <summary>
+          <span class="day-summary-left">
+            <span>2. Gün · 26 Ocak Salı</span>
+            <small>Palma de Mallorca · 07:30 – 17:00</small>
+          </span>
+          <span class="day-chevron">▼</span>
+        </summary>
+        <div class="day-body">
+          <div class="info-row">
+            <span class="label">Liman</span>
+            <span class="value">Palma de Mallorca</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Gemi Varış</span>
+            <span class="value">07:30</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Herkes Gemide</span>
+            <span class="value">16:30</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Kalkış</span>
+            <span class="value">17:00</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="day-accordion">
+        <summary>
+          <span class="day-summary-left">
+            <span>3. Gün · 27 Ocak Çarşamba</span>
+            <small>Seyir Halinde · Rotası: Palermo</small>
+          </span>
+          <span class="day-chevron">▼</span>
+        </summary>
+        <div class="day-body">
+          <div class="info-row">
+            <span class="label">Durum</span>
+            <span class="value">Seyir halinde</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Rota</span>
+            <span class="value">Palermo</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="day-accordion">
+        <summary>
+          <span class="day-summary-left">
+            <span>4. Gün · 28 Ocak Perşembe</span>
+            <small>Palermo · 08:00 – 16:30</small>
+          </span>
+          <span class="day-chevron">▼</span>
+        </summary>
+        <div class="day-body">
+          <div class="info-row">
+            <span class="label">Liman</span>
+            <span class="value">Palermo</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Gemi Varış</span>
+            <span class="value">08:00</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Herkes Gemide</span>
+            <span class="value">16:00</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Kalkış</span>
+            <span class="value">16:30</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="day-accordion">
+        <summary>
+          <span class="day-summary-left">
+            <span>5. Gün · 29 Ocak Cuma</span>
+            <small>Civitavecchia | Roma · 08:30 – 19:00</small>
+          </span>
+          <span class="day-chevron">▼</span>
+        </summary>
+        <div class="day-body">
+          <div class="info-row">
+            <span class="label">Liman</span>
+            <span class="value">Civitavecchia | Roma</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Gemi Varış</span>
+            <span class="value">08:30</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Herkes Gemide</span>
+            <span class="value">18:30</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Kalkış</span>
+            <span class="value">19:00</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="day-accordion">
+        <summary>
+          <span class="day-summary-left">
+            <span>6. Gün · 30 Ocak Cumartesi</span>
+            <small>Savona · 08:30 – 17:30</small>
+          </span>
+          <span class="day-chevron">▼</span>
+        </summary>
+        <div class="day-body">
+          <div class="info-row">
+            <span class="label">Liman</span>
+            <span class="value">Savona</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Gemi Varış</span>
+            <span class="value">08:30</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Herkes Gemide</span>
+            <span class="value">17:00</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Kalkış</span>
+            <span class="value">17:30</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="day-accordion">
+        <summary>
+          <span class="day-summary-left">
+            <span>7. Gün · 31 Ocak Pazar</span>
+            <small>Marsilya · 09:00 – 18:00</small>
+          </span>
+          <span class="day-chevron">▼</span>
+        </summary>
+        <div class="day-body">
+          <div class="info-row">
+            <span class="label">Liman</span>
+            <span class="value">Marsilya</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Gemi Varış</span>
+            <span class="value">09:00</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Herkes Gemide</span>
+            <span class="value">17:30</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Kalkış</span>
+            <span class="value">18:00</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="day-accordion">
+        <summary>
+          <span class="day-summary-left">
+            <span>8. Gün · 1 Şubat Pazartesi</span>
+            <small>Barselona · Varış 09:00</small>
+          </span>
+          <span class="day-chevron">▼</span>
+        </summary>
+        <div class="day-body">
+          <div class="info-row">
+            <span class="label">Liman</span>
+            <span class="value">Barselona</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Gemi Varış</span>
+            <span class="value">09:00</span>
+          </div>
+          <div class="note">
+            Gemi turu tamamlanıyor. Dönüş uçuşu 3 Şubat Çarşamba günü 14:10'da (PC1528).
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- ESPANYOL -->
