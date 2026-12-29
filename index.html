@@ -202,6 +202,28 @@
       margin-bottom: 14px;
     }
 
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pegasus-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fdc600;
+      color: #1e293b;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.72rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(253, 198, 0, 0.28);
+    }
+
     .card h2 {
       font-size: 1.06rem;
       color: var(--text);
@@ -476,7 +498,10 @@
     <section class="panel active" id="panel-ucuslar">
       <div class="card">
         <div class="card-header">
-          <h2>Gidiş Uçuşu (Pegasus)</h2>
+          <div class="card-title-group">
+            <span class="pegasus-badge">PEGASUS</span>
+            <h2>Gidiş Uçuşu</h2>
+          </div>
           <span class="badge badge-blue">PC1527</span>
         </div>
         <div class="flight-visual">
@@ -524,7 +549,10 @@
 
       <div class="card">
         <div class="card-header">
-          <h2>Dönüş Uçuşu (Pegasus)</h2>
+          <div class="card-title-group">
+            <span class="pegasus-badge">PEGASUS</span>
+            <h2>Dönüş Uçuşu</h2>
+          </div>
           <span class="badge badge-blue">PC1528</span>
         </div>
         <div class="flight-visual">
