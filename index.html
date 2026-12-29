@@ -3,22 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Barselona Gezi & Espanyol Bilet Takibi</title>
+  <title>Barselona 2027 · Gezi Rehberi</title>
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
-      --primary: #0070c0;
-      --primary-dark: #005493;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
       --accent: #e0f2fe;
+      --accent-text: #0c4a6e;
       --border: #e2e8f0;
-      --badge-bg: #fef3c7;
-      --badge-text: #92400e;
-      --flight-bg: #f8fafc;
+      --warm: #ea580c;
+      --warm-bg: #ffedd5;
+      --warm-text: #9a3412;
       --green-bg: #dcfce7;
       --green-text: #166534;
+      --soft-bg: #f8fafc;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #0c4a6e;
+      --accent-text: #e0f2fe;
+      --border: #334155;
+      --warm-bg: #431407;
+      --warm-text: #fdba74;
+      --green-bg: #052e16;
+      --green-text: #86efac;
+      --soft-bg: #0f172a;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -32,40 +53,138 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 20px 14px 40px;
+      padding: 18px 14px 44px;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .container {
-      max-width: 580px;
+      max-width: 600px;
       margin: 0 auto;
     }
 
     .hero {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      position: relative;
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 58%, #ea580c 100%);
       color: #fff;
-      border-radius: 18px;
-      padding: 24px 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 25px rgba(0, 112, 192, 0.2);
+      border-radius: 22px;
+      padding: 26px 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 30px rgba(3, 105, 161, 0.25);
+      overflow: hidden;
+    }
+
+    .theme-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     .hero h1 {
-      font-size: 1.45rem;
-      margin-bottom: 6px;
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+      letter-spacing: -0.3px;
     }
 
     .hero p {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       opacity: 0.92;
+      margin-bottom: 16px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .cd-box strong {
+      display: block;
+      font-size: 1.25rem;
+      line-height: 1.1;
+    }
+
+    .cd-box span {
+      font-size: 0.72rem;
+      opacity: 0.88;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      white-space: nowrap;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
     }
 
     .card-header {
@@ -73,51 +192,74 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .card h2 {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       color: var(--text);
     }
 
     .badge {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    .badge-blue {
-      background: var(--accent);
-      color: #0c4a6e;
-    }
+    .badge-blue { background: var(--accent); color: var(--accent-text); }
+    .badge-green { background: var(--green-bg); color: var(--green-text); }
+    .badge-warm { background: var(--warm-bg); color: var(--warm-text); }
 
-    .badge-green {
-      background: var(--green-bg);
-      color: var(--green-text);
-    }
-
-    .flight-route {
-      background: var(--flight-bg);
+    .flight-visual {
+      background: var(--soft-bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      font-weight: 700;
-      font-size: 1.05rem;
+      gap: 12px;
     }
 
-    .flight-route span.duration {
-      font-size: 0.8rem;
-      font-weight: 500;
+    .airport strong {
+      display: block;
+      font-size: 1.2rem;
+      line-height: 1.1;
+    }
+
+    .airport span {
+      font-size: 0.78rem;
       color: var(--muted);
+    }
+
+    .airport.right {
+      text-align: right;
+    }
+
+    .flight-line {
+      text-align: center;
+      position: relative;
+    }
+
+    .flight-line .plane {
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .flight-line .dots {
+      border-top: 2px dashed var(--muted);
+      opacity: 0.45;
+      margin: 0 4px 4px;
+    }
+
+    .flight-line .dur {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .info-row {
@@ -126,7 +268,7 @@
       gap: 12px;
       padding: 8px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .info-row:last-of-type {
@@ -145,8 +287,8 @@
 
     .note {
       background: var(--accent);
-      color: #0c4a6e;
-      font-size: 0.86rem;
+      color: var(--accent-text);
+      font-size: 0.85rem;
       padding: 11px 13px;
       border-radius: 12px;
       margin-top: 12px;
@@ -156,200 +298,297 @@
       display: inline-block;
       width: 100%;
       text-align: center;
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.94rem;
+      font-weight: 700;
+      font-size: 0.92rem;
       padding: 12px 16px;
       border-radius: 12px;
       margin-top: 14px;
-      transition: background 0.2s ease;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
     .btn:hover {
-      background: var(--primary-dark);
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .mini-box {
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    .mini-box strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 2px;
     }
 
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 18px;
+      font-size: 0.78rem;
+      margin-top: 20px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="hero">
-      <h1>Barselona 2027 Planı</h1>
-      <p>23 Ocak – 3 Şubat 2027 uçuş, konaklama ve Espanyol maç/bilet takibi</p>
+      <button class="theme-btn" id="themeToggle" type="button">🌙 Gece</button>
+      <div class="hero-tag">🇪🇸 23 Ocak – 3 Şubat 2027</div>
+      <h1>Barselona 2027</h1>
+      <p>Uçuşlar, konaklama alternatifleri ve RCD Espanyol maç takibi</p>
+
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><strong id="cd-days">--</strong><span>Gün</span></div>
+        <div class="cd-box"><strong id="cd-hours">--</strong><span>Saat</span></div>
+        <div class="cd-box"><strong id="cd-mins">--</strong><span>Dakika</span></div>
+        <div class="cd-box"><strong id="cd-secs">--</strong><span>Saniye</span></div>
+      </div>
     </header>
 
-    <section class="card">
-      <div class="card-header">
-        <h2>Gidiş Uçuşu (Pegasus)</h2>
-        <span class="badge badge-blue">PC1527</span>
+    <nav class="tabs" aria-label="Bölümler">
+      <button class="tab-btn active" data-tab="ucuslar">✈️ Uçuşlar</button>
+      <button class="tab-btn" data-tab="oteller">🏨 Oteller</button>
+      <button class="tab-btn" data-tab="mac">⚽ Espanyol</button>
+    </nav>
+
+    <!-- UÇUŞLAR -->
+    <section class="panel active" id="panel-ucuslar">
+      <div class="card">
+        <div class="card-header">
+          <h2>Gidiş Uçuşu · Pegasus</h2>
+          <span class="badge badge-blue">PC1527</span>
+        </div>
+        <div class="flight-visual">
+          <div class="airport">
+            <strong>11:55</strong>
+            <span>İzmir (ADB)</span>
+          </div>
+          <div class="flight-line">
+            <span class="plane">✈️</span>
+            <div class="dots"></div>
+            <span class="dur">BCN Yerel Saat</span>
+          </div>
+          <div class="airport right">
+            <strong>13:30</strong>
+            <span>Barselona (BCN)</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="label">Tarih</span>
+          <span class="value">23 Ocak 2027, Cumartesi</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Varış (TSİ)</span>
+          <span class="value">15:30</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Paket</span>
+          <span class="value">Süper Eko Paket</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Check-in Açılış</span>
+          <span class="value">16 Ocak 2027, 11:55</span>
+        </div>
+        <div class="mini-grid">
+          <div class="mini-box">
+            <strong>🧳 Uçak Altı Bagaj</strong>
+            20 kg dahil
+          </div>
+          <div class="mini-box">
+            <strong>🎒 Kabin + Çanta</strong>
+            55×40×23 cm + 3 kg
+          </div>
+        </div>
       </div>
-      <div class="flight-route">
-        <span>ADB 11:55</span>
-        <span class="duration">BCN yerel saat</span>
-        <span>BCN 13:30</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Tarih</span>
-        <span class="value">23 Ocak 2027, Cumartesi</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Güzergâh</span>
-        <span class="value">İzmir (ADB) → Barselona (BCN)</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Varış (TSİ)</span>
-        <span class="value">15:30</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Paket</span>
-        <span class="value">Süper Eko Paket</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Kabin Bagajı</span>
-        <span class="value">Var (55x40x23 cm)</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Koltuk Altı Çanta</span>
-        <span class="value">Var (40x30x15 cm, 3 kg)</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Uçak Altı Bagaj</span>
-        <span class="value">20 kg</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Check-in Açılış</span>
-        <span class="value">16 Ocak 2027, 11:55</span>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Dönüş Uçuşu · Pegasus</h2>
+          <span class="badge badge-blue">PC1528</span>
+        </div>
+        <div class="flight-visual">
+          <div class="airport">
+            <strong>14:10</strong>
+            <span>Barselona (BCN)</span>
+          </div>
+          <div class="flight-line">
+            <span class="plane">✈️</span>
+            <div class="dots"></div>
+            <span class="dur">3sa 10dk</span>
+          </div>
+          <div class="airport right">
+            <strong>19:20</strong>
+            <span>İzmir (ADB)</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="label">Tarih</span>
+          <span class="value">3 Şubat 2027, Çarşamba</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Paket</span>
+          <span class="value">Süper Eko Paket</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Check-in Açılış</span>
+          <span class="value">27 Ocak 2027, 14:10</span>
+        </div>
+        <div class="mini-grid">
+          <div class="mini-box">
+            <strong>🧳 Uçak Altı Bagaj</strong>
+            20 kg dahil
+          </div>
+          <div class="mini-box">
+            <strong>🎒 Kabin Bagajı</strong>
+            55×40×23 cm
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <div class="card-header">
-        <h2>Otel Alternatif 1: Ibis Barcelona Plaza Glòries 22@</h2>
-        <span class="badge badge-green">Ücretsiz İptal</span>
+    <!-- OTELLER -->
+    <section class="panel" id="panel-oteller">
+      <div class="card">
+        <div class="card-header">
+          <h2>Alternatif 1 · Ibis Plaza Glòries 22@</h2>
+          <span class="badge badge-green">Ücretsiz İptal</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Giriş / Çıkış</span>
+          <span class="value">23 Oca (14:00+) – 25 Oca (12:00)</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Oda</span>
+          <span class="value">Çift Kişilik + İlave Yatak</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Toplam Ücret</span>
+          <span class="value">€247,70 (Vergiler dahil)</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Ödeme</span>
+          <span class="value">Tesiste ödeme (Ön ödeme yok)</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Adres</span>
+          <span class="value">Ciutat de Granada, 99, Sant Martí</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Telefon</span>
+          <span class="value">+34 933 007 777</span>
+        </div>
+        <div class="note">
+          Ücretsiz iptal son günü: <strong>22 Ocak 2027, 23:59</strong>. Dağılım: Oda €197,18 + KDV €19,72 + Şehir Vergisi €30,80.
+        </div>
       </div>
-      <div class="info-row">
-        <span class="label">Check-in</span>
-        <span class="value">23 Ocak 2027, 14:00+</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Check-out</span>
-        <span class="value">25 Ocak 2027, 12:00'ye kadar</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Oda Tipi</span>
-        <span class="value">Çift Kişilik + İlave Yatak (2 yetişkin, 1 çocuk)</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Toplam Ücret</span>
-        <span class="value">€247,70 (Vergiler dahil)</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Ödeme</span>
-        <span class="value">Tesiste ödeme (Ön ödeme yok)</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Adres</span>
-        <span class="value">Ciutat de Granada, 99, Sant Martí, 08018</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Telefon</span>
-        <span class="value">+34 933 007 777</span>
-      </div>
-      <div class="note">
-        Ücretsiz iptal son günü: <strong>22 Ocak 2027, 23:59</strong>. Fiyat dağılımı: Oda €197,18 + KDV €19,72 + Şehir Vergisi €30,80.
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Alternatif 2 · Ella Hostel Boqueria</h2>
+          <span class="badge badge-blue">Merkezi</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Tarih</span>
+          <span class="value">23 – 25 Ocak 2027</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Adres</span>
+          <span class="value">Calle Tallers, 6 principal 1ª, 08001</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Telefon</span>
+          <span class="value">+34 933 510 606 / +34 935 005 999</span>
+        </div>
+        <div class="note">
+          Çocuk aynı yatakta uyursa ekstra ücret yok. Çocuk formu tamamlandı.
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <div class="card-header">
-        <h2>Otel Alternatif 2: Ella Hostel Boqueria / Ramblas</h2>
-        <span class="badge badge-blue">Merkezi</span>
+    <!-- ESPANYOL -->
+    <section class="panel" id="panel-mac">
+      <div class="card">
+        <div class="card-header">
+          <h2>RCD Espanyol Maç & Bilet Takibi</h2>
+          <span class="badge badge-warm">Takip Ediliyor</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Hedef Hafta Sonu</span>
+          <span class="value">23–24 Ocak 2027</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Uygun Günler</span>
+          <span class="value">Cumartesi akşam / Pazar</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Otomatik Kontrol</span>
+          <span class="value">Her gün 09:00</span>
+        </div>
+        <div class="note">
+          Maç günü ve saati kesinleştiğinde ya da biletler satışa çıktığında bu alandaki bilgiler güncellenebilir.
+        </div>
+        <a class="btn" href="https://www.rcdespanyol.com" target="_blank" rel="noopener noreferrer">
+          RCD Espanyol Resmi Sitesine Git
+        </a>
       </div>
-      <div class="info-row">
-        <span class="label">Tarih</span>
-        <span class="value">23 – 25 Ocak 2027</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Adres</span>
-        <span class="value">Calle Tallers, 6 principal 1ª, 08001</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Telefon</span>
-        <span class="value">+34 933 510 606 / +34 935 005 999</span>
-      </div>
-      <div class="note">
-        Çocuk aynı yatakta uyursa ekstra ücret yok. Çocuk formu tamamlandı.
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-header">
-        <h2>Dönüş Uçuşu (Pegasus)</h2>
-        <span class="badge badge-blue">PC1528</span>
-      </div>
-      <div class="flight-route">
-        <span>BCN 14:10</span>
-        <span class="duration">3sa 10dk</span>
-        <span>ADB 19:20</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Tarih</span>
-        <span class="value">3 Şubat 2027, Çarşamba</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Güzergâh</span>
-        <span class="value">Barselona (BCN) → İzmir (ADB)</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Paket</span>
-        <span class="value">Süper Eko Paket</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Bagaj Hakkı</span>
-        <span class="value">Kabin (55x40x23 cm) + 20 kg</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Check-in Açılış</span>
-        <span class="value">27 Ocak 2027, 14:10</span>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-header">
-        <h2>RCD Espanyol Maç & Bilet Takibi</h2>
-        <span class="badge">Takip Ediliyor</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Hedef Hafta Sonu</span>
-        <span class="value">23–24 Ocak 2027</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Uygun Günler</span>
-        <span class="value">Cumartesi akşam / Pazar</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Otomatik Kontrol</span>
-        <span class="value">Her gün 09:00</span>
-      </div>
-      <div class="note">
-        Maç günü ve saati kesinleştiğinde ya da biletler satışa çıktığında bu alandaki bilgiler güncellenebilir. Günlük takip aktif.
-      </div>
-      <a class="btn" href="https://www.rcdespanyol.com" target="_blank" rel="noopener noreferrer">
-        RCD Espanyol Resmi Sitesine Git
-      </a>
     </section>
 
     <footer>
       Barselona Seyahat Notları · Son güncelleme: 29 Aralık 2026
     </footer>
   </div>
+
+  <script>
+    // Sekme geçişleri
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Gece / Gündüz modu
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "🌙 Gece" : "☀️ Gündüz";
+    });
+
+    // 23 Ocak 2027 11:55 (TSİ +03:00) geri sayım
+    const targetDate = new Date("2027-01-23T11:55:00+03:00").getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
 </body>
 </html>
