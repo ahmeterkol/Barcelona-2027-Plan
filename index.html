@@ -472,6 +472,46 @@
       font-size: 0.89rem;
     }
 
+    /* İç Akordeon (Lokasyon Durakları) */
+    .stop-accordion {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .stop-accordion:last-child {
+      margin-bottom: 0;
+    }
+
+    .stop-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    .stop-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .stop-accordion[open] .day-chevron {
+      transform: rotate(180deg);
+    }
+
+    .stop-body {
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
     .sub-card {
       background: var(--soft-bg);
       border: 1px solid var(--border);
@@ -952,28 +992,49 @@
           </div>
 
           <div class="sub-card">
-            <div class="card-header" style="margin-bottom: 8px;">
+            <div class="card-header" style="margin-bottom: 10px;">
               <h3>📍 Öne Çıkan Duraklar & Rota</h3>
               <span class="badge badge-green">9 Saat</span>
             </div>
-            <ul class="rule-list">
-              <li>
-                <span>⛪</span>
-                <span><strong>La Seu Katedrali & Parc de la Mar:</strong> Gotik mimarisi ve deniz manzaralı terasıyla Palma'nın simgesi (içinde Gaudí dokunuşları da vardır).</span>
-              </li>
-              <li>
-                <span>🏰</span>
-                <span><strong>Almudaina Sarayı:</strong> Katedralin hemen yanında yer alan tarihi kraliyet sarayı.</span>
-              </li>
-              <li>
-                <span>🏘️</span>
-                <span><strong>Casco Antiguo (Eski Şehir):</strong> Dar taş sokaklar, avlular, Plaza Mayor ve Passeig del Born.</span>
-              </li>
-              <li>
-                <span>🌄</span>
-                <span><strong>Bellver Kalesi:</strong> Panoramik Palma ve körfez manzarası sunan dairesel kale (tepe kısmı biraz esintili olabilir).</span>
-              </li>
-            </ul>
+
+            <details class="stop-accordion" name="mallorca-durak">
+              <summary>
+                <span class="day-summary-left">
+                  <span>🌄 Bellver Kalesi</span>
+                  <small>Açık (10:00–18:00) · Yetişkin 4 €</small>
+                </span>
+                <span class="day-chevron">▼</span>
+              </summary>
+              <div class="stop-body">
+                <ul class="rule-list">
+                  <li>
+                    <span>🏛️</span>
+                    <span><strong>Özet:</strong> Palma’ya hâkim ağaçlık bir tepe üzerinde 14. yüzyılda inşa edilmiş, dairesel mimarisiyle dikkat çeken ve günümüzde şehrin tarih müzesine ev sahipliği yapan kale.</span>
+                  </li>
+                  <li>
+                    <span>🕙</span>
+                    <span><strong>26 Ocak Salı Durumu:</strong> Açık (10:00 – 18:00)</span>
+                  </li>
+                  <li>
+                    <span>🎫</span>
+                    <span><strong>Bilet & Son Giriş:</strong> Bilet satışı 17:15’e, son giriş 17:30’a kadar.</span>
+                  </li>
+                  <li>
+                    <span>💶</span>
+                    <span><strong>Ücret:</strong> Yetişkin <strong>4 €</strong>, indirimli <strong>2 €</strong>, <strong>14 yaş altı ücretsiz</strong> (biletler gişeden alınır).</span>
+                  </li>
+                  <li>
+                    <span>🚢</span>
+                    <span><strong>Gemi Notu:</strong> 16:30’da gemide olmanız gerektiği için sabah veya öğlen saatlerinde gezmek ideal.</span>
+                  </li>
+                </ul>
+                <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Castell+de+Bellver+Palma+de+Mallorca" target="_blank" rel="noopener noreferrer">
+                  📍 Google Haritalar'da Aç
+                </a>
+              </div>
+            </details>
+
+            <!-- Sıradaki lokasyon akordeonları buraya eklenecek -->
           </div>
 
           <div class="sub-card">
