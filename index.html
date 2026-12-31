@@ -138,6 +138,47 @@
       letter-spacing: 0.4px;
     }
 
+    .clocks-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .clock-box {
+      background: rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .clock-label {
+      display: block;
+      font-size: 0.72rem;
+      opacity: 0.9;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clock-time {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+    }
+
+    .clock-diff {
+      display: block;
+      font-size: 0.66rem;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+
     .tabs {
       display: flex;
       gap: 8px;
@@ -549,6 +590,19 @@
         <div class="cd-box"><strong id="cd-hours">--</strong><span>Saat</span></div>
         <div class="cd-box"><strong id="cd-mins">--</strong><span>Dakika</span></div>
         <div class="cd-box"><strong id="cd-secs">--</strong><span>Saniye</span></div>
+      </div>
+
+      <div class="clocks-bar" id="clocksBar">
+        <div class="clock-box">
+          <span class="clock-label">🇹🇷 Türkiye</span>
+          <strong class="clock-time" id="clock-tr">--:--:--</strong>
+          <span class="clock-diff">TSİ (UTC+3)</span>
+        </div>
+        <div class="clock-box">
+          <span class="clock-label" id="clock-local-label">🇪🇸 Barselona</span>
+          <strong class="clock-time" id="clock-local">--:--:--</strong>
+          <span class="clock-diff" id="clock-local-diff">CET (UTC+1 · -2 sa)</span>
+        </div>
       </div>
     </header>
 
@@ -2019,6 +2073,58 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // =============================================
+    // CANLI SAATLER (Türkiye + O Günün Şehri)
+    // =============================================
+    function getTripCityByDate(now) {
+      // CET (Avrupa) tarihine göre YYYY-MM-DD üret
+      const cetDate = new Intl.DateTimeFormat("sv-SE", {
+        timeZone: "Europe/Madrid",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(now);
+
+      const schedule = {
+        "2027-01-23": { label: "🇪🇸 Barselona", tz: "Europe/Madrid", note: "CET (UTC+1 · -2 sa)" },
+        "2027-01-24": { label: "🇪🇸 Barselona", tz: "Europe/Madrid", note: "CET (UTC+1 · -2 sa)" },
+        "2027-01-25": { label: "🇪🇸 Barselona (Liman)", tz: "Europe/Madrid", note: "CET (UTC+1 · -2 sa)" },
+        "2027-01-26": { label: "🇪🇸 Palma de Mallorca", tz: "Europe/Madrid", note: "CET (UTC+1 · -2 sa)" },
+        "2027-01-27": { label: "🌊 Seyir Halinde", tz: "Europe/Rome", note: "CET (UTC+1 · -2 sa)" },
+        "2027-01-28": { label: "🇮🇹 Palermo", tz: "Europe/Rome", note: "CET (UTC+1 · -2 sa)" },
+        "2027-01-29": { label: "🇮🇹 Civitavecchia | Roma", tz: "Europe/Rome", note: "CET (UTC+1 · -2 sa)" },
+        "2027-01-30": { label: "🇮🇹 Savona", tz: "Europe/Rome", note: "CET (UTC+1 · -2 sa)" },
+        "2027-01-31": { label: "🇫🇷 Marsilya", tz: "Europe/Paris", note: "CET (UTC+1 · -2 sa)" },
+        "2027-02-01": { label: "🇪🇸 Barselona", tz: "Europe/Madrid", note: "CET (UTC+1 · -2 sa)" },
+        "2027-02-02": { label: "🇪🇸 Barselona", tz: "Europe/Madrid", note: "CET (UTC+1 · -2 sa)" },
+        "2027-02-03": { label: "🇪🇸 Barselona", tz: "Europe/Madrid", note: "CET (UTC+1 · -2 sa)" }
+      };
+
+      // Seyahat öncesi ve sonrası varsayılan olarak Barselona gösterilir
+      return schedule[cetDate] || { label: "🇪🇸 Barselona", tz: "Europe/Madrid", note: "CET (UTC+1 · -2 sa)" };
+    }
+
+    function updateClocks() {
+      const now = new Date();
+      const timeFmt = (tz) => new Intl.DateTimeFormat("tr-TR", {
+        timeZone: tz,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).format(now);
+
+      const city = getTripCityByDate(now);
+      document.getElementById("clock-tr").textContent = timeFmt("Europe/Istanbul");
+      document.getElementById("clock-local-label").textContent = city.label;
+      document.getElementById("clock-local").textContent = timeFmt(city.tz);
+      document.getElementById("clock-local-diff").textContent = city.note;
+    }
+
+    updateClocks();
+    setInterval(updateClocks, 1000);
+
 
     // =============================================
     // DİNAMİK HAVA DURUMU (Open-Meteo API)
