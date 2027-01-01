@@ -595,12 +595,12 @@
       <div class="clocks-bar" id="clocksBar">
         <div class="clock-box">
           <span class="clock-label">🇹🇷 Türkiye</span>
-          <strong class="clock-time" id="clock-tr">--:--:--</strong>
+          <strong class="clock-time" id="clock-tr">--:--</strong>
           <span class="clock-diff">TSİ (UTC+3)</span>
         </div>
         <div class="clock-box">
           <span class="clock-label" id="clock-local-label">🇪🇸 Barselona</span>
-          <strong class="clock-time" id="clock-local">--:--:--</strong>
+          <strong class="clock-time" id="clock-local">--:--</strong>
           <span class="clock-diff" id="clock-local-diff">CET (UTC+1 · -2 sa)</span>
         </div>
       </div>
@@ -2705,7 +2705,6 @@
         timeZone: tz,
         hour: "2-digit",
         minute: "2-digit",
-        second: "2-digit",
         hour12: false
       }).format(now);
 
