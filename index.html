@@ -178,7 +178,6 @@
       margin-top: 2px;
     }
 
-
     .tabs {
       display: flex;
       gap: 8px;
@@ -458,7 +457,6 @@
       margin-bottom: 2px;
     }
 
-    /* Açılır-Kapanır Akordeonlar (Oteller, Gemi & Hava Durumu) */
     .day-accordion {
       background: var(--card);
       border: 1px solid var(--border);
@@ -513,7 +511,6 @@
       font-size: 0.89rem;
     }
 
-    /* İç Akordeon (Lokasyon Durakları & Mekân Önerileri) */
     .stop-accordion {
       background: var(--card);
       border: 1px solid var(--border);
@@ -3110,9 +3107,27 @@
               <h3>🏛️ Genel Tarihi</h3>
               <span class="badge badge-blue">Kısa Özet</span>
             </div>
-            <p style="font-size: 0.87rem; color: var(--text);">
-              MÖ 600 civarında Foçalı (Phokaia) denizciler tarafından <em>Massalia</em> adıyla kurulan <strong>Marsilya</strong>, Fransa'nın en eski şehri ve Akdeniz'in en köklü ticaret limanlarından biridir. Farklı kültürlerin buluştuğu liman dokusu, tarihi mahalleleri ve tepeye hâkim bazilikasıyla öne çıkar.
+            <p style="font-size: 0.87rem; color: var(--text); margin-bottom: 8px;">
+              Fransa'nın en eski şehri olan <strong>Marsilya</strong>, Akdeniz ticaretinin ve denizcilik tarihinin en önemli kavşaklarından biri olarak şekillendi:
             </p>
+            <ul class="rule-list">
+              <li>
+                <span>🏺</span>
+                <span><strong>Foçalılar &amp; Antik Dönem (MÖ 600):</strong> Günümüz İzmir/Foça'dan (Phokaia) gelen denizciler tarafından <em>Massalia</em> adıyla kuruldu; kısa sürede önemli bir Akdeniz ticaret kolonisi haline geldi.</span>
+              </li>
+              <li>
+                <span>⛪</span>
+                <span><strong>Orta Çağ &amp; Dini Miras:</strong> Akdeniz liman ticaretinin merkezi olmayı sürdürdü; Le Panier tepesindeki yerleşim ve dini yapılar bu dönemde gelişti.</span>
+              </li>
+              <li>
+                <span>🏛️</span>
+                <span><strong>19. Yüzyıl &amp; Anıtsal Mimari:</strong> Süveyş Kanalı'nın açılmasıyla ticaret hacmi patladı; Neo-Bizans tarzındaki <em>La Major Katedrali</em>, <em>Notre-Dame de la Garde</em> bazilikası ve şehre su getiren <em>Palais Longchamp</em> bu dönemde inşa edildi.</span>
+              </li>
+              <li>
+                <span>✨</span>
+                <span><strong>Modern Dönem:</strong> 2013 Avrupa Kültür Başkenti seçilmesiyle liman bölgesi yenilendi; <em>MuCEM</em> gibi simgesel modern yapılar şehir silüetine eklendi.</span>
+              </li>
+            </ul>
           </div>
 
           <div class="sub-card">
@@ -3136,8 +3151,12 @@
               <span class="label">Para Birimi / Saat</span>
               <span class="value">Euro (€) · CET (Barselona ile aynı)</span>
             </div>
+            <div class="info-row">
+              <span class="label">Şehir Yapısı</span>
+              <span class="value">Sahil düz; Le Panier ve bazilika tepeleri yokuşlu</span>
+            </div>
             <div class="note">
-              Ocak sonunda kuzeyden esen <strong>Mistral rüzgârı</strong> hissedilen sıcaklığı ciddi şekilde düşürür; rüzgâr kesen mont, atkı ve bere önerilir.
+              Ocak sonunda kuzeyden esen <strong>Mistral rüzgârı</strong> hissedilen sıcaklığı ciddi şekilde düşürür; rüzgâr kesen mont, atkı ve bere mutlaka yanınızda olsun.
             </div>
           </div>
 
@@ -3149,11 +3168,15 @@
             <ul class="rule-list">
               <li>
                 <span>🚌</span>
-                <span><strong>Liman Shuttle → La Joliette:</strong> MPCT kruvaziyer terminalinden şehir merkezi girişindeki <strong>La Joliette</strong> meydanına ücretsiz veya ücretli liman shuttle'ı ile geçebilirsiniz.</span>
+                <span><strong>Liman Shuttle → La Joliette:</strong> MPCT (Porte 4, Mole Leon Gourret) terminalinden şehir merkezi girişindeki <strong>La Joliette</strong> meydanına liman shuttle'ı ile geçebilirsiniz.</span>
               </li>
               <li>
                 <span>🚇</span>
-                <span><strong>Temassız Toplu Taşıma (RTM):</strong> Metro ve otobüslerde doğrudan temassız banka kartı okutarak binebilirsiniz.</span>
+                <span><strong>Temassız Toplu Taşıma (RTM):</strong> Metro, tramvay ve otobüslerde ayrı bilet almadan doğrudan temassız banka kartı okutarak binebilirsiniz.</span>
+              </li>
+              <li>
+                <span>🚕</span>
+                <span><strong>Taksi / Yürüyüş:</strong> Terminalden merkeze yürümek uzak ve endüstriyel bölgeden geçtiği için önerilmez; shuttle veya taksi kullanın.</span>
               </li>
             </ul>
           </div>
@@ -3168,7 +3191,7 @@
               <summary>
                 <span class="day-summary-left">
                   <span>1. ⛪ Marsilya Katedrali (Cathédrale La Major)</span>
-                  <small>Pazar 10:00–19:00 · La Joliette'ten ilk durak</small>
+                  <small>10:00–10:35 · Açık (10:00–19:00) · Ücretsiz</small>
                 </span>
                 <span class="day-chevron">▼</span>
               </summary>
@@ -3176,14 +3199,26 @@
                 <ul class="rule-list">
                   <li>
                     <span>🏛️</span>
-                    <span><strong>Özet:</strong> 19. yüzyıldan kalma, neo-Bizans mimarisi, mozaik ve mermer iç mekânıyla öne çıkan dev katedral.</span>
+                    <span><strong>Özet:</strong> 19. yüzyıldan kalma, neo-Bizans mimarisi, mozaik, fresk ve çizgili mermer iç mekânıyla öne çıkan dev katedral.</span>
                   </li>
                   <li>
                     <span>🕙</span>
-                    <span><strong>31 Ocak Pazar Durumu:</strong> Açık (10:00 – 19:00)</span>
+                    <span><strong>31 Ocak Pazar Durumu:</strong> Açık (10:00 – 19:00; Pzt–Cmt 10:00–17:30)</span>
+                  </li>
+                  <li>
+                    <span>🎫</span>
+                    <span><strong>Bilet &amp; Giriş:</strong> Ana katedral bölümüne bilet veya rezervasyon gerekmez.</span>
+                  </li>
+                  <li>
+                    <span>💶</span>
+                    <span><strong>Ücret:</strong> <strong>Ücretsiz</strong></span>
+                  </li>
+                  <li>
+                    <span>🚢</span>
+                    <span><strong>Gemi Notu:</strong> La Joliette meydanında shuttle'dan indiğinizde yürüme mesafesindeki ilk büyük simge yapıdır.</span>
                   </li>
                 </ul>
-                <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Cathedrale+La+Major+Marseille" target="_blank" rel="noopener noreferrer">
+                <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Cathedrale+La+Major+Place+de+la+Major+Marseille" target="_blank" rel="noopener noreferrer">
                   📍 Google Haritalar'da Aç
                 </a>
               </div>
@@ -3193,7 +3228,7 @@
               <summary>
                 <span class="day-summary-left">
                   <span>2. 🏛️ MuCEM (Avrupa ve Akdeniz Uygarlıkları Müzesi)</span>
-                  <small>Pazar 10:00–18:00 · 1 Esp. J4</small>
+                  <small>10:40–11:30 · Açık (10:00–18:00) · Dış teraslar ücretsiz</small>
                 </span>
                 <span class="day-chevron">▼</span>
               </summary>
@@ -3201,14 +3236,26 @@
                 <ul class="rule-list">
                   <li>
                     <span>🏛️</span>
-                    <span><strong>Özet:</strong> Deniz kenarındaki simgesel modern müze; dış terasları ve Akdeniz uygarlıkları sergileriyle öne çıkar.</span>
+                    <span><strong>Özet:</strong> 2013'te açılan, deniz kenarındaki modern mimarisi ve Akdeniz tarihine odaklanan sergileriyle Marsilya'nın simgesel müzesi.</span>
                   </li>
                   <li>
                     <span>🕙</span>
                     <span><strong>31 Ocak Pazar Durumu:</strong> Açık (10:00 – 18:00; Salı kapalı)</span>
                   </li>
+                  <li>
+                    <span>🎫</span>
+                    <span><strong>Bilet &amp; Giriş:</strong> Sergi salonları için bilet gişeden veya online alınabilir; köprü geçişleri ve dış teraslara biletsiz çıkılabilir.</span>
+                  </li>
+                  <li>
+                    <span>💶</span>
+                    <span><strong>Ücret:</strong> Dış teras ve Fort Saint-Jean bağlantısı <strong>ücretsiz</strong>; iç sergiler ücretli.</span>
+                  </li>
+                  <li>
+                    <span>🚢</span>
+                    <span><strong>Gemi Notu:</strong> Katedralin hemen yanından 3–5 dakikalık yürüyüşle geçilir; zaman kısıtlıysa sadece dış terasını gezmek bile keyiflidir.</span>
+                  </li>
                 </ul>
-                <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=MuCEM+1+Esp.+J4+Marseille" target="_blank" rel="noopener noreferrer">
+                <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=MuCEM+1+Esp.+J4+13002+Marseille" target="_blank" rel="noopener noreferrer">
                   📍 Google Haritalar'da Aç
                 </a>
               </div>
@@ -3218,7 +3265,7 @@
               <summary>
                 <span class="day-summary-left">
                   <span>3. 🏘️ Le Panier Mahallesi</span>
-                  <small>Tarihi Bölge · Sokak sanatı &amp; kafeler</small>
+                  <small>11:35–12:30 · Açık (24 saat) · Ücretsiz</small>
                 </span>
                 <span class="day-chevron">▼</span>
               </summary>
@@ -3226,7 +3273,23 @@
                 <ul class="rule-list">
                   <li>
                     <span>🏛️</span>
-                    <span><strong>Özet:</strong> Marsilya'nın en eski mahallesi; dar yokuşlu sokakları, renkli cepheleri, butik mağazaları ve kafeleriyle sabah yürüyüşü için idealdir.</span>
+                    <span><strong>Özet:</strong> Marsilya'nın en eski mahallesi; dar yokuşlu sokakları, pastel renkli cepheleri, sokak sanatı duvarları, butik mağazaları ve yerel kafeleriyle öne çıkar.</span>
+                  </li>
+                  <li>
+                    <span>🕙</span>
+                    <span><strong>31 Ocak Pazar Durumu:</strong> Açık (açık hava mahallesi / 24 saat erişilebilir; dükkân ve kafeler kendi saatlerine göre hizmet verir)</span>
+                  </li>
+                  <li>
+                    <span>🎫</span>
+                    <span><strong>Bilet &amp; Giriş:</strong> Bilet veya giriş saati sınırlaması yok.</span>
+                  </li>
+                  <li>
+                    <span>💶</span>
+                    <span><strong>Ücret:</strong> <strong>Ücretsiz</strong></span>
+                  </li>
+                  <li>
+                    <span>🚢</span>
+                    <span><strong>Gemi Notu:</strong> MuCEM'den Old Port'a yürürken ara sokaklara girerek keyifli bir fotoğraf ve kahve molası verebilirsiniz.</span>
                   </li>
                 </ul>
                 <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Le+Panier+13002+Marseille" target="_blank" rel="noopener noreferrer">
@@ -3239,7 +3302,7 @@
               <summary>
                 <span class="day-summary-left">
                   <span>4. ⚓ Old Port (Vieux-Port)</span>
-                  <small>Öğle yemeği &amp; merkez ulaşım noktası</small>
+                  <small>12:30–14:00 · Açık (24 saat) · Öğle yemeği &amp; ulaşım merkezi</small>
                 </span>
                 <span class="day-chevron">▼</span>
               </summary>
@@ -3247,7 +3310,19 @@
                 <ul class="rule-list">
                   <li>
                     <span>🏛️</span>
-                    <span><strong>Özet:</strong> Şehrin kalbi sayılan tarihi liman; öğle yemeği molası vermek ve Notre-Dame de la Garde'a giden 60 numaralı otobüse veya Petit Train'e binmek için en uygun nokta.</span>
+                    <span><strong>Özet:</strong> Şehrin kalbi sayılan tarihi liman; yat marinaları, ayna tavanlı pavyonu, restoranları ve balık pazarının atmosferiyle öne çıkar.</span>
+                  </li>
+                  <li>
+                    <span>🕙</span>
+                    <span><strong>31 Ocak Pazar Durumu:</strong> Açık (24 saat erişilebilir)</span>
+                  </li>
+                  <li>
+                    <span>💶</span>
+                    <span><strong>Ücret:</strong> <strong>Ücretsiz</strong></span>
+                  </li>
+                  <li>
+                    <span>🚢</span>
+                    <span><strong>Gemi Notu:</strong> Öğle yemeği molası için en uygun nokta; ayrıca <strong>Notre-Dame de la Garde</strong>'a çıkan 60 numaralı otobüs ve Petit Train buradan kalkar.</span>
                   </li>
                 </ul>
                 <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Vieux-Port+de+Marseille" target="_blank" rel="noopener noreferrer">
@@ -3260,7 +3335,7 @@
               <summary>
                 <span class="day-summary-left">
                   <span>5. ⛪ Notre-Dame de la Garde</span>
-                  <small>Pazar 07:00–18:00 · 60 no'lu otobüs / Petit Train</small>
+                  <small>14:20–15:15 · Açık (07:00–18:00) · Ücretsiz</small>
                 </span>
                 <span class="day-chevron">▼</span>
               </summary>
@@ -3272,10 +3347,22 @@
                   </li>
                   <li>
                     <span>🕙</span>
-                    <span><strong>31 Ocak Pazar Durumu:</strong> Açık (07:00 – 18:00)</span>
+                    <span><strong>31 Ocak Pazar Durumu:</strong> Açık (Her gün 07:00 – 18:00)</span>
+                  </li>
+                  <li>
+                    <span>🚌</span>
+                    <span><strong>Ulaşım:</strong> Yokuş dik olduğu için Old Port'tan <strong>60 no'lu RTM otobüsü</strong> veya <strong>Petit Train</strong> ile çıkmanız zaman ve enerji kazandırır.</span>
+                  </li>
+                  <li>
+                    <span>💶</span>
+                    <span><strong>Ücret:</strong> Bazilikaya giriş <strong>ücretsiz</strong></span>
+                  </li>
+                  <li>
+                    <span>🚢</span>
+                    <span><strong>Gemi Notu:</strong> Tepe oldukça rüzgârlıdır; Mistral rüzgârına karşı bere/atkı hazırlıklı olun.</span>
                   </li>
                 </ul>
-                <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Notre-Dame+de+la+Garde+Marseille" target="_blank" rel="noopener noreferrer">
+                <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Notre-Dame+de+la+Garde+Rue+Fort+du+Sanctuaire+Marseille" target="_blank" rel="noopener noreferrer">
                   📍 Google Haritalar'da Aç
                 </a>
               </div>
@@ -3285,7 +3372,7 @@
               <summary>
                 <span class="day-summary-left">
                   <span>6. ⛲ Palais Longchamp (İsteğe Bağlı)</span>
-                  <small>Pazar 07:00–19:00 · Metro M1 hattı</small>
+                  <small>15:30–16:15 · Açık (07:00–19:00) · Park ücretsiz</small>
                 </span>
                 <span class="day-chevron">▼</span>
               </summary>
@@ -3293,14 +3380,26 @@
                 <ul class="rule-list">
                   <li>
                     <span>🏛️</span>
-                    <span><strong>Özet:</strong> 19. yüzyıldan kalma, şehre su getirmek için inşa edilmiş şelaleli anıt saray ve geniş park alanı.</span>
+                    <span><strong>Özet:</strong> 19. yüzyıldan kalma, şehre su getirmek amacıyla inşa edilmiş anıtsal şelaleli saray ve geniş park alanı.</span>
                   </li>
                   <li>
                     <span>🕙</span>
-                    <span><strong>31 Ocak Pazar Durumu:</strong> Açık (07:00 – 19:00)</span>
+                    <span><strong>31 Ocak Pazar Durumu:</strong> Açık (Her gün 07:00 – 19:00)</span>
+                  </li>
+                  <li>
+                    <span>🚇</span>
+                    <span><strong>Ulaşım:</strong> Old Port'tan Metro <strong>M1</strong> hattıyla doğrudan ulaşılır.</span>
+                  </li>
+                  <li>
+                    <span>💶</span>
+                    <span><strong>Ücret:</strong> Park ve dış alan <strong>ücretsiz</strong></span>
+                  </li>
+                  <li>
+                    <span>🚢</span>
+                    <span><strong>Gemi Notu:</strong> Zaman kalırsa uğrayın; aksi halde doğrudan Old Port / La Joliette üzerinden liman shuttle'ına geçmek daha güvenlidir.</span>
                   </li>
                 </ul>
-                <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Palais+Longchamp+Bd+Jard+Zoologique+Marseille" target="_blank" rel="noopener noreferrer">
+                <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Palais+Longchamp+Bd+Jard+Zoologique+13004+Marseille" target="_blank" rel="noopener noreferrer">
                   📍 Google Haritalar'da Aç
                 </a>
               </div>
@@ -3309,23 +3408,92 @@
 
           <div class="sub-card">
             <div class="card-header" style="margin-bottom: 8px;">
-              <h3>🍽️ Yerel Lezzetler &amp; Mekân Önerileri</h3>
+              <h3>🍽️ Yerel Lezzetler</h3>
               <span class="badge badge-warm">Öneri</span>
             </div>
             <ul class="rule-list">
               <li>
                 <span>🍲</span>
-                <span><strong>Bouillabaisse / Soupe de Poisson:</strong> Marsilya'nın meşhur balık çorbası (örnek: <em>Chez Fonfon</em>, Vallon des Auffes).</span>
+                <span><strong>Bouillabaisse / Soupe de Poisson:</strong> Marsilya'nın meşhur balık çorbası (genelde kızarmış ekmek ve rouille sosla servis edilir).</span>
               </li>
               <li>
                 <span>🍟</span>
-                <span><strong>Panisse:</strong> Nohut unundan yapılan çıtır yerel atıştırmalık.</span>
+                <span><strong>Panisse:</strong> Nohut unundan yapılan dışı çıtır, içi yumuşak yerel atıştırmalık.</span>
               </li>
               <li>
                 <span>🍪</span>
                 <span><strong>Navette de Marseille:</strong> Portakal çiçeği aromalı geleneksel tekne biçimli bisküvi.</span>
               </li>
+              <li>
+                <span>🦪</span>
+                <span><strong>Moules-Frites &amp; Pissaladière:</strong> Soslu midye-patates ve karamelize soğanlı, ançüezli Provence tartı.</span>
+              </li>
             </ul>
+          </div>
+
+          <div class="sub-card">
+            <div class="card-header" style="margin-bottom: 10px;">
+              <h3>☕ Mekân Önerileri</h3>
+              <span class="badge badge-blue">2 Öne Çıkan</span>
+            </div>
+
+            <details class="stop-accordion" name="marsilya-mekan">
+              <summary>
+                <span class="day-summary-left">
+                  <span>1. Chez Fonfon</span>
+                  <small>⭐ 4.2 / 5 · Bouillabaisse · Pazar 12:00–14:00 &amp; 19:00–22:00</small>
+                </span>
+                <span class="day-chevron">▼</span>
+              </summary>
+              <div class="stop-body">
+                <ul class="rule-list">
+                  <li>
+                    <span>⭐</span>
+                    <span><strong>Google Maps Puanı:</strong> 4.2 / 5 <em>(3.9K değerlendirme)</em></span>
+                  </li>
+                  <li>
+                    <span>🍲</span>
+                    <span><strong>Ne Yenir?:</strong> Marsilya'nın en klasik adreslerinden biri; <strong>bouillabaisse</strong> ve Akdeniz balık yemekleriyle ünlüdür.</span>
+                  </li>
+                  <li>
+                    <span>🕙</span>
+                    <span><strong>Saat &amp; Adres:</strong> Pzt, Çar–Paz 12:00–14:00 / 19:00–22:00 (Sal kapalı) · 140 Rue du Vallon des Auffes</span>
+                  </li>
+                </ul>
+                <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Chez+Fonfon+140+Rue+du+Vallon+des+Auffes+Marseille" target="_blank" rel="noopener noreferrer">
+                  📍 Google Haritalar'da Aç
+                </a>
+              </div>
+            </details>
+
+            <details class="stop-accordion" name="marsilya-mekan">
+              <summary>
+                <span class="day-summary-left">
+                  <span>2. Longchamp Palace</span>
+                  <small>⭐ 4.4 / 5 · Geleneksel &amp; Kafe · Pazar 09:00–01:00</small>
+                </span>
+                <span class="day-chevron">▼</span>
+              </summary>
+              <div class="stop-body">
+                <ul class="rule-list">
+                  <li>
+                    <span>⭐</span>
+                    <span><strong>Google Maps Puanı:</strong> 4.4 / 5 <em>(1.7K değerlendirme)</em></span>
+                  </li>
+                  <li>
+                    <span>☕</span>
+                    <span><strong>Konum &amp; Ortam:</strong> Palais Longchamp rotasına yakın, yeşil avlulu rahat bir brasserie/kafe; geleneksel tabaklar ve içecekler sunar.</span>
+                  </li>
+                  <li>
+                    <span>🕙</span>
+                    <span><strong>Saat &amp; Adres:</strong> Pazar 09:00 – 01:00 · 22 Bd Longchamp</span>
+                  </li>
+                </ul>
+                <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Longchamp+Palace+22+Bd+Longchamp+Marseille" target="_blank" rel="noopener noreferrer">
+                  📍 Google Haritalar'da Aç
+                </a>
+              </div>
+            </details>
           </div>
 
           <div class="note-warm">
@@ -3564,10 +3732,8 @@
       <div id="weatherContainer"></div>
     </section>
 
-
-
     <footer>
-      Barselona Seyahat Notları · Son güncelleme: 30 Aralık 2026
+      Barselona Seyahat Notları · Son güncelleme: 2 Ocak 2027
     </footer>
   </div>
 
@@ -3613,7 +3779,6 @@
     // CANLI SAATLER (Türkiye + O Günün Şehri)
     // =============================================
     function getTripCityByDate(now) {
-      // CET (Avrupa) tarihine göre YYYY-MM-DD üret
       const cetDate = new Intl.DateTimeFormat("sv-SE", {
         timeZone: "Europe/Madrid",
         year: "numeric",
@@ -3636,7 +3801,6 @@
         "2027-02-03": { label: "🇪🇸 Barselona", tz: "Europe/Madrid", note: "CET (UTC+1 · -2 sa)" }
       };
 
-      // Seyahat öncesi ve sonrası varsayılan olarak Barselona gösterilir
       return schedule[cetDate] || { label: "🇪🇸 Barselona", tz: "Europe/Madrid", note: "CET (UTC+1 · -2 sa)" };
     }
 
@@ -3658,7 +3822,6 @@
 
     updateClocks();
     setInterval(updateClocks, 1000);
-
 
     // =============================================
     // DİNAMİK HAVA DURUMU (Open-Meteo API)
